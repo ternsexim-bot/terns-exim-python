@@ -167,6 +167,10 @@ def threaded_rods():
 def screws():
     return render_template('screws.html')
 
+@app.route('/cocopeat')
+def cocopeat():
+    return render_template('cocopeat.html')
+
 @app.route('/thank-you')
 def thank_you():
     return render_template('thank_you.html')
