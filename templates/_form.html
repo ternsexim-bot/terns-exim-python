@@ -1,0 +1,187 @@
+{#
+  Enquiry form: ONE component for every enquiry form on the site.
+  Each variant keeps its placement's original labels, placeholders, field order and options.
+    {% from '_form.html' import enquiry_form %}
+    {{ enquiry_form('modal') }}                      nav pop-up
+    {{ enquiry_form('lead', product='Hex Bolts') }}  product pages (hidden product field)
+    {{ enquiry_form('contact') }}                    contact page (product dropdown)
+  Validation lives in static/js/main.js (validateLeadForm). POST goes to /submit-lead.
+#}
+
+{% macro country_options() %}
+    <optgroup label="Middle East">
+    <option value="UAE">UAE</option>
+    <option value="Saudi Arabia">Saudi Arabia</option>
+    <option value="Qatar">Qatar</option>
+    <option value="Kuwait">Kuwait</option>
+    <option value="Oman">Oman</option>
+    <option value="Bahrain">Bahrain</option>
+    <option value="Jordan">Jordan</option>
+    <option value="Iraq">Iraq</option>
+    </optgroup>
+    <optgroup label="Africa">
+    <option value="Nigeria">Nigeria</option>
+    <option value="South Africa">South Africa</option>
+    <option value="Kenya">Kenya</option>
+    <option value="Ghana">Ghana</option>
+    <option value="Ethiopia">Ethiopia</option>
+    <option value="Tanzania">Tanzania</option>
+    <option value="Egypt">Egypt</option>
+    <option value="Morocco">Morocco</option>
+    <option value="Algeria">Algeria</option>
+    <option value="Mozambique">Mozambique</option>
+    <option value="Angola">Angola</option>
+    <option value="Sudan">Sudan</option>
+    <option value="Senegal">Senegal</option>
+    <option value="Cameroon">Cameroon</option>
+    </optgroup>
+    <optgroup label="Europe">
+    <option value="UK">UK</option>
+    <option value="Germany">Germany</option>
+    <option value="Netherlands">Netherlands</option>
+    <option value="France">France</option>
+    <option value="Italy">Italy</option>
+    <option value="Spain">Spain</option>
+    <option value="Belgium">Belgium</option>
+    <option value="Poland">Poland</option>
+    <option value="Sweden">Sweden</option>
+    <option value="Norway">Norway</option>
+    <option value="Denmark">Denmark</option>
+    <option value="Finland">Finland</option>
+    <option value="Switzerland">Switzerland</option>
+    <option value="Austria">Austria</option>
+    <option value="Portugal">Portugal</option>
+    </optgroup>
+    <optgroup label="Americas">
+    <option value="USA">USA</option>
+    <option value="Canada">Canada</option>
+    <option value="Mexico">Mexico</option>
+    <option value="Brazil">Brazil</option>
+    <option value="Colombia">Colombia</option>
+    <option value="Argentina">Argentina</option>
+    <option value="Chile">Chile</option>
+    <option value="Peru">Peru</option>
+    </optgroup>
+    <optgroup label="Asia Pacific">
+    <option value="Australia">Australia</option>
+    <option value="New Zealand">New Zealand</option>
+    <option value="Singapore">Singapore</option>
+    <option value="Malaysia">Malaysia</option>
+    <option value="Indonesia">Indonesia</option>
+    <option value="Philippines">Philippines</option>
+    <option value="Thailand">Thailand</option>
+    <option value="Vietnam">Vietnam</option>
+    <option value="Bangladesh">Bangladesh</option>
+    <option value="Sri Lanka">Sri Lanka</option>
+    <option value="Japan">Japan</option>
+    <option value="South Korea">South Korea</option>
+    </optgroup>
+    <optgroup label="Other">
+    <option value="Other">Other</option>
+    </optgroup>
+{% endmacro %}
+
+{% macro product_options(kind) %}
+{% if kind == 'modal' %}
+    <option value="Hex Bolts">Hex Bolts</option>
+    <option value="Anchor Bolts">Anchor Bolts</option>
+    <option value="Foundation Bolts">Foundation Bolts</option>
+    <option value="Nuts">Nuts</option>
+    <option value="Washers">Washers</option>
+    <option value="Threaded Rods">Threaded Rods</option>
+    <option value="Screws">Screws</option>
+    <option value="Cocopeat &amp; Coir Products (Blocks, Grow Bags, Husk Chips)">Cocopeat &amp; Coir Products (Blocks, Grow Bags, Husk Chips)</option>
+    <option value="General Enquiry">Merchant / Other Products</option>
+{% else %}
+    <option value="Hex Bolts">Hex Bolts (Structural, High Tensile, Anchor, Foundation)</option>
+    <option value="Nuts">Nuts (Hex, Lock, Flange, Nyloc, Coupling)</option>
+    <option value="Screws">Screws (Machine, Self-Drilling, Wood, Drywall)</option>
+    <option value="Washers">Washers (Flat, Spring, Lock, Belleville)</option>
+    <option value="Threaded Rods &amp; Studs">Threaded Rods &amp; Studs (Full Thread, Double End, DIN 975/976)</option>
+    <option value="Anchor &amp; Foundation Bolts">Anchor &amp; Foundation Bolts (J-Bolt, L-Bolt, U-Bolt, Eye Bolt)</option>
+    <option value="Merchant Export">Merchant Export (Textile, Garments, Engineering Goods, Auto Parts, Chemicals)</option>
+    <option value="Cocopeat &amp; Coir Products (Blocks, Grow Bags, Husk Chips)">Cocopeat &amp; Coir Products (Blocks, Grow Bags, Husk Chips)</option>
+    <option value="Custom/OEM Fasteners">Custom/OEM Fasteners (Special Sizes, Coatings, Private Label)</option>
+    <option value="Other">Other</option>
+{% endif %}
+{% endmacro %}
+
+{% macro field(k, v, p) %}
+{% set specs = {
+  'name':        {'label': v.name_label,      'type': 'text',  'ph': v.name_ph,                          'ac': 'name',         'req': true},
+  'phone':       {'label': v.phone_label,     'type': 'tel',   'ph': '+1 555 000 0000',                  'ac': 'tel',          'req': true},
+  'email':       {'label': 'Email Address',   'type': 'email', 'ph': 'you@company.com',                  'ac': 'email',        'req': true},
+  'company':     {'label': 'Company Name',    'type': 'text',  'ph': 'Your company',                     'ac': 'organization', 'req': true},
+  'destination': {'label': 'Destination Port', 'type': 'text', 'ph': 'e.g. Jebel Ali, Hamburg, New York', 'ac': '',            'req': false},
+  'quantity':    {'label': 'Quantity Required', 'type': 'text', 'ph': 'e.g. 10,000 pcs or 700 kg',        'ac': '',            'req': false}
+} %}
+<div class="form-group">
+  {% if k == 'country' %}
+  <label for="{{ p }}_country">Country <span class="form-required">*</span></label>
+  <select id="{{ p }}_country" name="country" required>
+    <option value="">Select your country…</option>
+    {{ country_options() }}
+  </select>
+  <span class="form-error" aria-live="polite"></span>
+  {% elif k == 'product' %}
+  <label for="{{ p }}_product">Product of Interest{% if v.product_optional %} <span class="form-optional">(optional)</span>{% endif %}</label>
+  <select id="{{ p }}_product" name="product">
+    <option value="">Select a product…</option>
+    {{ product_options(v.kind) }}
+  </select>
+  {% elif k == 'message' %}
+  <label for="{{ p }}_message">Message / Requirements <span class="form-optional">(optional)</span></label>
+  <textarea id="{{ p }}_message" name="message" rows="3"
+            placeholder="Grade, size, quantity, destination port, delivery timeline…"></textarea>
+  {% else %}
+  {% set f = specs[k] %}
+  <label for="{{ p }}_{{ k }}">{{ f.label }} {% if f.req %}<span class="form-required">*</span>{% else %}<span class="form-optional">(optional)</span>{% endif %}</label>
+  <input type="{{ f.type }}" id="{{ p }}_{{ k }}" name="{{ 'destination_port' if k == 'destination' else k }}"{% if f.req %} required{% endif %}
+         placeholder="{{ f.ph }}"{% if f.ac %} autocomplete="{{ f.ac }}"{% endif %}>
+  {% if f.req %}<span class="form-error" aria-live="polite"></span>{% endif %}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro enquiry_form(variant, product='') %}
+{% set variants = {
+  'modal':   {'p': 'em', 'form_id': 'enquiry-modal-form',   'wrap': false, 'name_label': 'Full Name', 'name_ph': 'Your full name', 'phone_label': 'Phone / WhatsApp', 'product_optional': true,  'kind': 'modal',
+              'rows': [['name','phone'],['email','company'],['country'],['destination','quantity'],['product'],['message']], 'footer': false},
+  'lead':    {'p': 'lf', 'form_id': '',                     'wrap': true,  'name_label': 'Your Name', 'name_ph': 'Full name',      'phone_label': 'Phone / WhatsApp', 'product_optional': false, 'kind': 'lead',
+              'rows': [['name','phone'],['email','company'],['country'],['destination','quantity'],['message']], 'footer': true},
+  'contact': {'p': 'cf', 'form_id': 'contact-enquiry-form', 'wrap': true,  'name_label': 'Full Name', 'name_ph': 'Your full name', 'phone_label': 'Phone Number',     'product_optional': true,  'kind': 'contact',
+              'rows': [['name','email'],['phone','company'],['country','product'],['message']], 'footer': true}
+} %}
+{% set v = variants[variant] %}
+{% if v.wrap %}<div class="lead-form-wrap">{% endif %}
+  <form class="lead-form" action="/submit-lead" method="POST" novalidate{% if v.form_id %} id="{{ v.form_id }}"{% endif %}
+        onsubmit="return validateLeadForm(this)">
+    {% if variant == 'lead' %}<input type="hidden" name="product" value="{{ product }}">{% endif %}
+    {% for row in v.rows %}
+      {% if row|length > 1 %}<div class="lead-form-row">{% endif %}
+      {% for k in row %}{{ field(k, v, v.p) }}{% endfor %}
+      {% if row|length > 1 %}</div>{% endif %}
+    {% endfor %}
+    <button type="submit" class="btn btn--primary btn--block lead-submit-btn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9"/>
+      </svg>
+      Send Enquiry
+    </button>
+    {% if v.footer %}
+    <p class="lead-form-footer">
+      Prefer instant chat?
+      <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%20am%20interested%20in%20your%20products"
+         target="_blank" rel="noopener" class="lead-wa-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp +91 63690 97465
+      </a>
+    </p>
+    {% endif %}
+  </form>
+{% if v.wrap %}</div>{% endif %}
+{% endmacro %}
