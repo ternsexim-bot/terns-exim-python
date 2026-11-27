@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="150" viewBox="0 0 480 150" role="img" aria-label="Illustration of cocopeat products: block, brick, grow bag, husk chips and disc">
+<line x1="10" y1="132" x2="470" y2="132" stroke="#F0D060" stroke-width="2" opacity=".35"/>
+<g transform="translate(0,26) scale(1.1)"><g>
+<polygon points="14,38 62,38 82,24 34,24" fill="#F8E878"/>
+<polygon points="62,38 82,24 82,62 62,76" fill="#9A7B0A"/>
+<rect x="14" y="38" width="48" height="38" fill="#D4AF37"/>
+<g fill="#9A7B0A" opacity=".55"><circle cx="24" cy="48" r="1.8"/><circle cx="38" cy="56" r="1.8"/><circle cx="52" cy="46" r="1.8"/><circle cx="30" cy="66" r="1.8"/><circle cx="48" cy="68" r="1.8"/></g>
+<g fill="#9A7B0A" opacity=".5"><circle cx="30" cy="31" r="1.4"/><circle cx="50" cy="30" r="1.4"/><circle cx="66" cy="31" r="1.4"/></g>
+<rect x="14" y="38" width="48" height="38" fill="none" stroke="#002147" stroke-width="1.5" opacity=".35"/>
+</g></g>
+<g transform="translate(100,50) scale(1.0)"><g>
+<polygon points="12,52 66,52 84,40 30,40" fill="#F8E878"/>
+<polygon points="66,52 84,40 84,54 66,66" fill="#9A7B0A"/>
+<rect x="12" y="52" width="54" height="14" fill="#D4AF37"/>
+<g stroke="#9A7B0A" stroke-width="1.5" opacity=".6"><line x1="26" y1="56" x2="26" y2="62"/><line x1="39" y1="56" x2="39" y2="62"/><line x1="52" y1="56" x2="52" y2="62"/></g>
+<g fill="#9A7B0A" opacity=".5"><circle cx="34" cy="46" r="1.4"/><circle cx="52" cy="45" r="1.4"/><circle cx="68" cy="46" r="1.4"/></g>
+</g></g>
+<g transform="translate(200,40) scale(1.1)"><g>
+<path d="M8 58 Q8 44 22 42 L74 42 Q88 44 88 58 Q88 70 74 72 L22 72 Q8 70 8 58Z" fill="#D4AF37"/>
+<path d="M8 58 Q8 44 22 42 L74 42 Q88 44 88 58 Q88 70 74 72 L22 72 Q8 70 8 58Z" fill="none" stroke="#9A7B0A" stroke-width="2"/>
+<g fill="#9A7B0A"><ellipse cx="30" cy="50" rx="7" ry="3"/><ellipse cx="66" cy="50" rx="7" ry="3"/></g>
+<g stroke="#F0D060" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M30 49 V38"/><path d="M30 41 Q24 38 22 32"/><path d="M30 41 Q36 38 38 32"/><path d="M66 49 V38"/><path d="M66 41 Q60 38 58 32"/><path d="M66 41 Q72 38 74 32"/></g>
+<line x1="14" y1="66" x2="82" y2="66" stroke="#9A7B0A" stroke-width="1.5" stroke-dasharray="3 3" opacity=".6"/>
+</g></g>
+<g transform="translate(305,48)"><g>
+<polygon points="14,60 26,48 40,54 36,68 20,70" fill="#D4AF37"/>
+<polygon points="44,42 60,36 70,48 62,60 48,56" fill="#F0D060"/>
+<polygon points="50,72 62,62 78,68 74,80 56,82" fill="#9A7B0A"/>
+<polygon points="66,30 76,24 84,32 78,40" fill="#D4AF37"/>
+<polygon points="22,32 32,26 38,36 28,42" fill="#9A7B0A"/>
+<polygon points="76,52 88,50 90,62 80,64" fill="#D4AF37"/>
+<g stroke="#002147" stroke-width="1.2" opacity=".3" fill="none"><path d="M20 62 L34 60"/><path d="M50 46 L64 48"/><path d="M56 74 L72 74"/></g>
+</g></g>
+<g transform="translate(385,50)"><g>
+<ellipse cx="48" cy="62" rx="32" ry="11" fill="#9A7B0A"/>
+<rect x="16" y="50" width="64" height="12" fill="#9A7B0A"/>
+<ellipse cx="48" cy="50" rx="32" ry="11" fill="#D4AF37"/>
+<ellipse cx="48" cy="50" rx="10" ry="3.6" fill="#9A7B0A" opacity=".6"/>
+<ellipse cx="48" cy="50" rx="32" ry="11" fill="none" stroke="#F0D060" stroke-width="1.5"/>
+</g></g>
+</svg>
