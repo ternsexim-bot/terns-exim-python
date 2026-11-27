@@ -294,9 +294,9 @@ def add_security_headers(response):
         "default-src 'self'; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
         "font-src 'self' https://fonts.gstatic.com; "
-        "script-src 'self' 'unsafe-inline'; "
-        "img-src 'self' data: https://flagcdn.com https://ternsexim.com; "
-        "connect-src 'self'; "
+        "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; "
+        "img-src 'self' data: https://flagcdn.com https://ternsexim.com https://www.google-analytics.com https://www.googletagmanager.com; "
+        "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
         "form-action 'self'; "
         "frame-src https://ternsexim-bot.github.io;"
     )
