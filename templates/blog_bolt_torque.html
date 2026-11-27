@@ -87,7 +87,7 @@
       <span>How to Calculate Bolt Torque</span>
     </div>
     <h1>How to Calculate Bolt Torque: <span class="text-accent">Formula and Reference Table</span></h1>
-    <div class="article-meta" style="margin-top:0.85rem;">
+    <div class="article-meta u-mt-3">
       <span class="article-tag">How-To Guide</span>
       <span>23 June 2026</span>
       <span>7 min read</span>
@@ -117,7 +117,7 @@
 
         <p>Tightening a bolt to the correct torque is not about following a number from memory — it is about generating the right clamping force for the joint. The torque is just the input; the clamping force is the output. Everything between the two — friction, lubrication, coating, thread condition — affects how efficiently torque converts to tension. This article explains the formula, the variables, and how to apply them in practice.</p>
 
-        <p style="background:#fef3c7; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 0 4px 4px 0; font-size:0.9rem;"><strong>Important:</strong> The torque values in this article are general reference figures for clean, newly manufactured fasteners under defined surface conditions. Always verify against the fastener manufacturer's datasheet, the relevant design standard, and your structural engineer's specification before use in any safety-critical or structural application.</p>
+        <p class="u-callout"><strong>Important:</strong> The torque values in this article are general reference figures for clean, newly manufactured fasteners under defined surface conditions. Always verify against the fastener manufacturer's datasheet, the relevant design standard, and your structural engineer's specification before use in any safety-critical or structural application.</p>
 
         <h2 id="torque-tension">The Torque-Tension Relationship</h2>
 
@@ -129,7 +129,7 @@
 
         <p>The standard simplified torque equation for metric fasteners is:</p>
 
-        <div style="background:#f8fafc; border: 1px solid #e0e7ef; border-radius:6px; padding: 1.25rem 1.5rem; text-align:center; margin-bottom:1.25rem; font-size:1.1rem;">
+        <div class="u-callout">
           <strong>T = K × D × F</strong>
         </div>
 
@@ -146,7 +146,7 @@
 
         <p>The K factor (nut factor) is an empirical constant that captures the total frictional effect in a given nut-bolt-surface combination. It cannot be derived purely from first principles for real assemblies — it is measured by torque-tension testing (ISO 16047).</p>
 
-        <div style="overflow-x:auto; margin-bottom:1.5rem;">
+        <div class="facts-table-wrap">
           <table class="pl-spec-table">
             <thead>
               <tr>
@@ -196,7 +196,7 @@
 
         <p>The values below are calculated reference figures for clean metric bolts with coarse thread pitch, installed dry (K = 0.20), tightened to 70% of proof load. These figures are for general guidance only — verify against fastener manufacturer data and your applicable design standard before use.</p>
 
-        <div style="overflow-x:auto; margin-bottom:1.5rem;">
+        <div class="facts-table-wrap">
           <table class="pl-spec-table">
             <thead>
               <tr>
@@ -219,7 +219,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.8rem; color:#6b7280; margin-top:-0.75rem; margin-bottom:1.5rem;">Calculated using T = K × D × F; K = 0.20; F = 70% of proof load per ISO 898-1. Stress areas from ISO 724/ISO 898-1. General reference only — verify against engineering specification before use.</p>
+        <p class="u-note">Calculated using T = K × D × F; K = 0.20; F = 70% of proof load per ISO 898-1. Stress areas from ISO 724/ISO 898-1. General reference only — verify against engineering specification before use.</p>
 
         <blockquote>For hot-dip galvanized bolts (8.8, K ≈ 0.16 with waxed nut), reduce the table values by approximately 20%. For Geomet-coated 10.9/12.9 (K ≈ 0.14), reduce by approximately 30%.</blockquote>
 
@@ -254,7 +254,7 @@
           <li><strong>Pneumatic and electric tools</strong>: Impact guns are not torque-controlled. Use them only for run-down, not for final torquing. Electronic angle-and-torque tools (shut-off nutrunners) are acceptable for production environments with verified calibration.</li>
         </ul>
 
-        <p>TERNS EXIM supplies <a href="/hex-bolts" style="color:var(--gold);">high-strength hex bolts</a> in grades 8.8, 10.9, and 12.9 with EN 10204 3.1 MTCs. For applications where torque control is critical — preloaded structures, flanges, or precision machinery — contact us to discuss grade, coating, and K-factor requirements before finalising your specification.</p>
+        <p>TERNS EXIM supplies <a href="/hex-bolts">high-strength hex bolts</a> in grades 8.8, 10.9, and 12.9 with EN 10204 3.1 MTCs. For applications where torque control is critical — preloaded structures, flanges, or precision machinery — contact us to discuss grade, coating, and K-factor requirements before finalising your specification.</p>
 
       </div><!-- .article-body -->
 
@@ -276,8 +276,8 @@
       <h2>Sourcing High-Strength Bolts for a Torque-Controlled Joint?</h2>
       <p>Share your grade, size, coating, and quantity — we will return a quotation with MTC and coating K-factor information within 24 working hours.</p>
       <div class="cta-actions">
-        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">Request a Quote</a>
-        <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%20need%20a%20quote%20for%20high-strength%20bolts%20for%20a%20torque-controlled%20application." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+        <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Request a Quote</a>
+        <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%20need%20a%20quote%20for%20high-strength%20bolts%20for%20a%20torque-controlled%20application." target="_blank" rel="noopener" class="btn btn--secondary btn--lg">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           WhatsApp Us
         </a>
@@ -287,8 +287,8 @@
 </section>
 
 <!-- Back to blog -->
-<div class="section section-light" style="padding: 1.25rem 0; border-top: 1px solid #e0e7ef;">
-  <div class="container"><a href="{{ url_for('blog_index') }}" style="color:var(--gold); text-decoration:none; font-size:0.9rem;">&larr; Back to Blog</a></div>
+<div class="section section-light list-row">
+  <div class="container"><a href="{{ url_for('blog_index') }}">&larr; Back to Blog</a></div>
 </div>
 
 {% endblock %}
