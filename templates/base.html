@@ -1,3 +1,4 @@
+{%- from '_form.html' import enquiry_form -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -81,13 +82,13 @@
 
   {% block extra_schema %}{% endblock %}
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Fonts: self-hosted (static/fonts) -->
+  <link rel="preload" href="{{ url_for('static', filename='fonts/source-serif-4-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin />
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=7" />
 
   {% block extra_head %}{% endblock %}
 </head>
@@ -114,7 +115,20 @@
       <ul class="nav-menu" id="navMenu">
         <li><a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a></li>
         <li><a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
-        <li><a href="{{ url_for('products') }}" class="nav-link {% if request.endpoint in ['products','hex_bolts','anchor_bolts','foundation_bolts','nuts','washers','threaded_rods'] %}active{% endif %}">Products</a></li>
+        <li class="has-sub">
+          <a href="{{ url_for('products') }}" class="nav-link {% if request.endpoint in ['products','hex_bolts','anchor_bolts','foundation_bolts','nuts','washers','threaded_rods','screws','cocopeat'] %}active{% endif %}">Products</a>
+          <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-label="Show products menu"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="2 4 6 8 10 4"/></svg></button>
+          <ul class="nav-sub">
+            <li><a href="{{ url_for('hex_bolts') }}">Hex Bolts</a></li>
+            <li><a href="{{ url_for('anchor_bolts') }}">Anchor Bolts</a></li>
+            <li><a href="{{ url_for('foundation_bolts') }}">Foundation Bolts</a></li>
+            <li><a href="{{ url_for('nuts') }}">Nuts</a></li>
+            <li><a href="{{ url_for('washers') }}">Washers</a></li>
+            <li><a href="{{ url_for('threaded_rods') }}">Threaded Rods</a></li>
+            <li><a href="{{ url_for('screws') }}">Screws</a></li>
+            <li><a href="{{ url_for('cocopeat') }}">Cocopeat</a></li>
+          </ul>
+        </li>
         <li><a href="{{ url_for('export_process') }}" class="nav-link {% if request.endpoint == 'export_process' %}active{% endif %}">Export Process</a></li>
         <li><a href="{{ url_for('blog_index') }}" class="nav-link {% if request.path.startswith('/blog') %}active{% endif %}">Blog</a></li>
         <li><a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
@@ -145,168 +159,7 @@
 
       <div class="em-body">
         <p class="em-intro">Fill in your details and we'll get back to you with pricing and availability.</p>
-        <form id="enquiry-modal-form" action="/submit-lead" method="POST" novalidate
-              onsubmit="return validateEnquiryModal(this)">
-
-          <!-- Row 1: Name + Phone -->
-          <div class="em-row">
-            <div class="em-group">
-              <label for="em_name">Full Name <span class="em-required">*</span></label>
-              <input type="text" id="em_name" name="name" required
-                     placeholder="Your full name" autocomplete="name">
-              <span class="em-error" aria-live="polite"></span>
-            </div>
-            <div class="em-group">
-              <label for="em_phone">Phone / WhatsApp <span class="em-required">*</span></label>
-              <input type="tel" id="em_phone" name="phone" required
-                     placeholder="+1 555 000 0000" autocomplete="tel">
-              <span class="em-error" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <!-- Row 2: Email + Company -->
-          <div class="em-row">
-            <div class="em-group">
-              <label for="em_email">Email Address <span class="em-required">*</span></label>
-              <input type="email" id="em_email" name="email" required
-                     placeholder="you@company.com" autocomplete="email">
-              <span class="em-error" aria-live="polite"></span>
-            </div>
-            <div class="em-group">
-              <label for="em_company">Company Name <span class="em-required">*</span></label>
-              <input type="text" id="em_company" name="company" required
-                     placeholder="Your company" autocomplete="organization">
-              <span class="em-error" aria-live="polite"></span>
-            </div>
-          </div>
-
-          <!-- Country -->
-          <div class="em-group">
-            <label for="em_country">Country <span class="em-required">*</span></label>
-            <select id="em_country" name="country" required>
-              <option value="">Select your country…</option>
-              <optgroup label="Middle East">
-                <option value="UAE">UAE</option>
-                <option value="Saudi Arabia">Saudi Arabia</option>
-                <option value="Qatar">Qatar</option>
-                <option value="Kuwait">Kuwait</option>
-                <option value="Oman">Oman</option>
-                <option value="Bahrain">Bahrain</option>
-                <option value="Jordan">Jordan</option>
-                <option value="Iraq">Iraq</option>
-              </optgroup>
-              <optgroup label="Africa">
-                <option value="Nigeria">Nigeria</option>
-                <option value="South Africa">South Africa</option>
-                <option value="Kenya">Kenya</option>
-                <option value="Ghana">Ghana</option>
-                <option value="Ethiopia">Ethiopia</option>
-                <option value="Tanzania">Tanzania</option>
-                <option value="Egypt">Egypt</option>
-                <option value="Morocco">Morocco</option>
-                <option value="Algeria">Algeria</option>
-                <option value="Mozambique">Mozambique</option>
-                <option value="Angola">Angola</option>
-                <option value="Sudan">Sudan</option>
-                <option value="Senegal">Senegal</option>
-                <option value="Cameroon">Cameroon</option>
-              </optgroup>
-              <optgroup label="Europe">
-                <option value="UK">UK</option>
-                <option value="Germany">Germany</option>
-                <option value="Netherlands">Netherlands</option>
-                <option value="France">France</option>
-                <option value="Italy">Italy</option>
-                <option value="Spain">Spain</option>
-                <option value="Belgium">Belgium</option>
-                <option value="Poland">Poland</option>
-                <option value="Sweden">Sweden</option>
-                <option value="Norway">Norway</option>
-                <option value="Denmark">Denmark</option>
-                <option value="Finland">Finland</option>
-                <option value="Switzerland">Switzerland</option>
-                <option value="Austria">Austria</option>
-                <option value="Portugal">Portugal</option>
-              </optgroup>
-              <optgroup label="Americas">
-                <option value="USA">USA</option>
-                <option value="Canada">Canada</option>
-                <option value="Mexico">Mexico</option>
-                <option value="Brazil">Brazil</option>
-                <option value="Colombia">Colombia</option>
-                <option value="Argentina">Argentina</option>
-                <option value="Chile">Chile</option>
-                <option value="Peru">Peru</option>
-              </optgroup>
-              <optgroup label="Asia Pacific">
-                <option value="Australia">Australia</option>
-                <option value="New Zealand">New Zealand</option>
-                <option value="Singapore">Singapore</option>
-                <option value="Malaysia">Malaysia</option>
-                <option value="Indonesia">Indonesia</option>
-                <option value="Philippines">Philippines</option>
-                <option value="Thailand">Thailand</option>
-                <option value="Vietnam">Vietnam</option>
-                <option value="Bangladesh">Bangladesh</option>
-                <option value="Sri Lanka">Sri Lanka</option>
-                <option value="Japan">Japan</option>
-                <option value="South Korea">South Korea</option>
-              </optgroup>
-              <optgroup label="Other">
-                <option value="Other">Other</option>
-              </optgroup>
-            </select>
-            <span class="em-error" aria-live="polite"></span>
-          </div>
-
-          <!-- Row: Destination Port + Quantity (export-specific, optional) -->
-          <div class="em-row">
-            <div class="em-group">
-              <label for="em_destination">Destination Port <span class="em-optional">(optional)</span></label>
-              <input type="text" id="em_destination" name="destination_port"
-                     placeholder="e.g. Jebel Ali, Hamburg, New York">
-            </div>
-            <div class="em-group">
-              <label for="em_quantity">Quantity Required <span class="em-optional">(optional)</span></label>
-              <input type="text" id="em_quantity" name="quantity"
-                     placeholder="e.g. 10,000 pcs or 700 kg">
-            </div>
-          </div>
-
-          <!-- Product -->
-          <div class="em-group">
-            <label for="em_product">Product of Interest <span class="em-optional">(optional)</span></label>
-            <select id="em_product" name="product">
-              <option value="">Select a product…</option>
-              <option value="Hex Bolts">Hex Bolts</option>
-              <option value="Anchor Bolts">Anchor Bolts</option>
-              <option value="Foundation Bolts">Foundation Bolts</option>
-              <option value="Nuts">Nuts</option>
-              <option value="Washers">Washers</option>
-              <option value="Threaded Rods">Threaded Rods</option>
-              <option value="Screws">Screws</option>
-              <option value="Cocopeat &amp; Coir Products (Blocks, Grow Bags, Husk Chips)">Cocopeat &amp; Coir Products (Blocks, Grow Bags, Husk Chips)</option>
-              <option value="General Enquiry">Merchant / Other Products</option>
-            </select>
-          </div>
-
-          <!-- Message -->
-          <div class="em-group">
-            <label for="em_message">Message / Requirements <span class="em-optional">(optional)</span></label>
-            <textarea id="em_message" name="message" rows="3"
-                      placeholder="Grade, size, quantity, destination port, delivery timeline…"></textarea>
-          </div>
-
-          <button type="submit" class="em-submit">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="22" y1="2" x2="11" y2="13"/>
-              <polygon points="22 2 15 22 11 13 2 9"/>
-            </svg>
-            Send Enquiry
-          </button>
-
-        </form>
+        {{ enquiry_form('modal') }}
       </div>
     </div>
   </div>
@@ -336,68 +189,6 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeEnquiryModal();
   });
-
-  function validateEnquiryModal(form) {
-    var valid = true;
-
-    function check(el, testFn, emptyMsg, invalidMsg) {
-      var err = el.nextElementSibling;
-      var val = el.tagName === 'SELECT' ? el.value : el.value.trim();
-      if (!val) {
-        if (err) err.textContent = emptyMsg;
-        el.classList.add('em-input-error');
-        valid = false;
-      } else if (testFn && !testFn(val)) {
-        if (err) err.textContent = invalidMsg;
-        el.classList.add('em-input-error');
-        valid = false;
-      } else {
-        if (err) err.textContent = '';
-        el.classList.remove('em-input-error');
-      }
-    }
-
-    check(
-      form.querySelector('[name="name"]'),
-      function(v) { return v.length >= 2; },
-      'Full name is required.',
-      'Name must be at least 2 characters.'
-    );
-
-    check(
-      form.querySelector('[name="email"]'),
-      function(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
-      'Email address is required.',
-      'Enter a valid email address.'
-    );
-
-    check(
-      form.querySelector('[name="phone"]'),
-      function(v) {
-        if (/[^\d\s+\-()]/.test(v)) return false;
-        return v.replace(/\D/g, '').length >= 7 &&
-               v.replace(/\D/g, '').length <= 15;
-      },
-      'Phone number is required.',
-      'Enter a valid international phone number.'
-    );
-
-    check(
-      form.querySelector('[name="company"]'),
-      null,
-      'Company name is required.',
-      ''
-    );
-
-    check(
-      form.querySelector('[name="country"]'),
-      null,
-      'Country is required.',
-      ''
-    );
-
-    return valid;
-  }
   </script>
 
   <!-- ===== PAGE CONTENT ===== -->
@@ -470,8 +261,8 @@
             </li>
           </ul>
           <div class="footer-inquiry-btns">
-            <button type="button" onclick="openEnquiryModal()" class="btn btn-sm btn-outline">Fastener Quote</button>
-            <button type="button" onclick="openEnquiryModal()" class="btn btn-sm btn-outline">Export Inquiry</button>
+            <button type="button" onclick="openEnquiryModal()" class="btn btn--sm btn--secondary">Fastener Quote</button>
+            <button type="button" onclick="openEnquiryModal()" class="btn btn--sm btn--secondary">Export Inquiry</button>
           </div>
         </div>
       </div>
@@ -507,7 +298,7 @@
   </a>
 
   <!-- ===== SCRIPTS ===== -->
-  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=6"></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
