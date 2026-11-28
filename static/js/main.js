@@ -1,5 +1,5 @@
-// TERNS EXIM site behaviour: header, menus, staggered reveal, count-up, FAQ, modal focus trap, form validation.
-// No libraries. Animations only touch transform and opacity and are skipped under prefers-reduced-motion.
+// TERNS EXIM site behaviour: header, menus, motion, tables, FAQ, modal focus trap, form validation.
+// No libraries. Motion uses transform, opacity and a clip-path wipe, and is skipped under prefers-reduced-motion.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -60,26 +60,77 @@ document.addEventListener('keydown', e => {
   });
 });
 
-// Count-up for existing numerals. The final text is already in the HTML; we only animate toward it.
+// Motion. CSS does the scroll reveal and parallax where scroll timelines exist; this covers the rest.
+const canAnimate = !reduceMotion && 'IntersectionObserver' in window;
+const scrollTimelines = !!(window.CSS && CSS.supports('animation-timeline: view()'));
+
+// Count-up for existing whole numbers. The final text is already in the HTML and is restored exactly.
 function countUp(el) {
-  const finalText = el.textContent.trim();
-  const m = finalText.match(/^(\d+)(.*)$/);
+  const finalText = el.textContent;
+  const m = finalText.trim().match(/^(\d+)(\+|h|%)?$/);
   if (!m) return;
-  const end = parseInt(m[1], 10), suffix = m[2], duration = 1100, start = performance.now();
-  el.style.display = 'inline-block';
-  el.style.minWidth = el.offsetWidth + 'px';
+  const end = parseInt(m[1], 10), suffix = m[2] || '', duration = 1100;
+  let start = null;
   function frame(now) {
+    if (start === null) start = now;
     const p = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = p < 1 ? Math.round(end * eased) + suffix : finalText;
+    el.textContent = p < 1 ? Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix : finalText;
     if (p < 1) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 }
 
-// Reveal on scroll: fade + 12px rise, 60ms stagger between siblings. Content stays visible without JS.
-// Only blocks that start below the screen are hidden, so nothing already visible blinks.
-if (!reduceMotion && 'IntersectionObserver' in window) {
+// Slow zoom on a hero photo, only once it has loaded
+if (!reduceMotion) {
+  document.querySelectorAll('.fx-kenburns').forEach(img => {
+    const zoom = () => img.classList.add('is-ready');
+    if (img.complete && img.naturalWidth) zoom(); else img.addEventListener('load', zoom, { once: true });
+  });
+}
+
+if (canAnimate) {
+  const counter = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    counter.unobserve(entry.target);
+    countUp(entry.target);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('.stat-number, .quality-number, .big-number').forEach(el => counter.observe(el));
+
+  // Photo wipe: only photos that start below the screen are covered, so nothing visible blinks
+  const covered = new Set();
+  const uncover = el => { el.classList.remove('clip-wait', 'clip-in'); covered.delete(el); };
+  const firstLook = new WeakSet();
+  const wipe = new IntersectionObserver(entries => entries.forEach(entry => {
+    const el = entry.target;
+    if (!firstLook.has(el)) {
+      firstLook.add(el);
+      if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight) {
+        el.classList.add('clip-wait');
+        covered.add(el);
+      } else {
+        wipe.unobserve(el);
+      }
+      return;
+    }
+    if (!entry.isIntersecting) return;
+    wipe.unobserve(el);
+    el.addEventListener('transitionend', function done(e) {
+      if (e.propertyName !== 'clip-path') return;
+      el.removeEventListener('transitionend', done);
+      uncover(el);
+    });
+    el.classList.add('clip-in');
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.fx-clip').forEach(el => wipe.observe(el));
+  // anything that receives focus is shown immediately
+  document.addEventListener('focusin', e => {
+    covered.forEach(el => { if (el.contains(e.target) || e.target.contains(el)) { uncover(el); wipe.unobserve(el); } });
+  });
+}
+
+// Fallbacks for browsers without scroll-driven animations
+if (canAnimate && !scrollTimelines) {
+  // reveal: fade + 16px rise, 60ms between siblings; only blocks that start below the screen are hidden
   const waiting = new Set();
   const seenFirst = new WeakSet();
   const show = el => {
@@ -109,12 +160,11 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
         });
         el.classList.add('is-visible');
       }
-      el.querySelectorAll('.stat-number, .quality-number').forEach(countUp);
       io.unobserve(el);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   const targets = document.querySelectorAll(
-    '.card, .faq-item-main, .quality-item, .ep-step, .answer-block, .country-card, .section-header, .stat-item, .hero-photo, .brand-kw, .lead-form-wrap, .facts-table-wrap, .faq-item-card, .faq-item'
+    '.card, .faq-item-main, .quality-item, .ep-step, .answer-block, .country-card, .section-header, .brand-kw, .lead-form-wrap, .facts-table-wrap, .faq-item-card, .faq-item'
   );
   const siblings = new Map();
   targets.forEach(el => {
@@ -124,10 +174,18 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     el.style.transitionDelay = Math.min(i, 8) * 60 + 'ms';
     io.observe(el);
   });
-  // anything that receives focus is shown immediately
   document.addEventListener('focusin', e => {
     waiting.forEach(el => { if (el.contains(e.target)) { show(el); io.unobserve(el); } });
   });
+
+  // process steps: line drawn once a step is reached, highlight while it crosses the middle of the screen
+  const passed = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting || entry.boundingClientRect.top < 0) entry.target.classList.add('is-passed');
+  }), { rootMargin: '0px 0px -45% 0px' });
+  const current = new IntersectionObserver(entries => entries.forEach(entry => {
+    entry.target.classList.toggle('is-current', entry.isIntersecting);
+  }), { rootMargin: '-40% 0px -40% 0px' });
+  document.querySelectorAll('.ep-step').forEach(step => { passed.observe(step); current.observe(step); });
 }
 
 // Wide tables: show a scroll cue, and make the scrolling panel reachable by keyboard

@@ -131,7 +131,9 @@
           <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Get Cocopeat Quotation</a>
         </div>
       </div>
-      <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" width="500" height="500" fetchpriority="high" class="cocopeat-hero-img" alt="Two square compressed cocopeat blocks stacked on a light beige surface">
+      <div class="cocopeat-hero-media">
+        <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" width="500" height="500" fetchpriority="high" class="cocopeat-hero-img fx-kenburns" alt="Two square compressed cocopeat blocks stacked on a light beige surface">
+      </div>
     </div>
   </div>
 </section>
@@ -156,8 +158,16 @@
       <p class="section-eyebrow">Sourcing</p>
       <h2 class="section-title">Cocopeat Supply from Coimbatore, Tamil Nadu</h2>
     </div>
-    <p>Coimbatore and Pollachi sit in one of Tamil Nadu's main coconut-growing areas. Coconut husks from this belt are processed into coir fibre, and the fine pith left over is cocopeat. TERNS EXIM is a Merchant Export house: we do not grow or process the material ourselves. We source cocopeat from this region, arrange packing and container loading, and handle export documentation under one point of contact.</p>
-    <p>Tell us the product format, grade, packing and destination port. We confirm availability and quote for container loads. <a href="{{ url_for('contact') }}">Send an enquiry</a> or see our <a href="{{ url_for('products') }}">full product range</a>.</p>
+    <div class="cocopeat-sourcing">
+      <div>
+        <p>Coimbatore and Pollachi sit in one of Tamil Nadu's main coconut-growing areas. Coconut husks from this belt are processed into coir fibre, and the fine pith left over is cocopeat. TERNS EXIM is a Merchant Export house: we do not grow or process the material ourselves. We source cocopeat from this region, arrange packing and container loading, and handle export documentation under one point of contact.</p>
+        <p>Tell us the product format, grade, packing and destination port. We confirm availability and quote for container loads. <a href="{{ url_for('contact') }}">Send an enquiry</a> or see our <a href="{{ url_for('products') }}">full product range</a>.</p>
+      </div>
+      <figure class="cocopeat-factory">
+        <!-- remove this photo if permission from the owner or a clean replacement is not available. -->
+        <img src="{{ url_for('static', filename='images/cocopeat/cocopeatfactory.webp') }}" width="527" height="379" loading="lazy" alt="Heaps of coir beside conveyors and an open-sided shed, with palm trees behind">
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -210,30 +220,26 @@
     </div>
     <div class="pl-types-grid pl-types-grid--four">
       <div class="card card--info pl-type-card">
-        <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" width="500" height="500" loading="lazy" class="pl-type-img pl-type-img--photo" alt="Two square compressed cocopeat blocks stacked on a light beige surface">
+        <div class="pl-type-media fx-clip">
+          <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" width="500" height="500" loading="lazy" alt="Two square compressed cocopeat blocks stacked on a light beige surface">
+        </div>
         <h3>5 kg Compressed Blocks</h3>
         <p>Dehydrated, compressed blocks that expand with water. A common format for bulk shipping and growing-media production.</p>
       </div>
       <div class="card card--info pl-type-card">
-        <!-- Illustration: swap this for a real photo when available -->
-        <img src="{{ url_for('static', filename='images/cocopeat/brick.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of a cocopeat brick">
+        <div class="pl-type-media pl-type-media--crop fx-clip">
+          <img src="{{ url_for('static', filename='images/cocopeat/cocopeatwraped.webp') }}" width="472" height="474" loading="lazy" alt="Close view of stacked brown cocopeat bricks, strapped and wrapped in clear film">
+        </div>
         <h3>650 g Bricks</h3>
         <p>Small compressed bricks for retail packs, home gardeners and seedling use. Easy to brand and stack.</p>
-        <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
       </div>
       <div class="card card--info pl-type-card">
-        <!-- Illustration: swap this for a real photo when available -->
-        <img src="{{ url_for('static', filename='images/cocopeat/husk-chips.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of coconut husk chips">
         <h3>Husk Chips</h3>
         <p>Coconut husk chips for airy, free-draining mixes. Used alone or blended with cocopeat for better aeration.</p>
-        <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
       </div>
       <div class="card card--info pl-type-card">
-        <!-- Illustration: swap this for a real photo when available -->
-        <img src="{{ url_for('static', filename='images/cocopeat/disc.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of a compressed cocopeat disc">
         <h3>Discs</h3>
         <p>Compressed discs that expand into seedling or propagation plugs when watered.</p>
-        <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
       </div>
     </div>
   </div>
@@ -315,8 +321,12 @@
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Custom branding and private label packing</li>
     </ul>
     <div class="cocopeat-gallery">
-      <img src="{{ url_for('static', filename='images/cocopeat/cocopeatwraped.webp') }}" width="472" height="474" loading="lazy" alt="Pallets of stacked brown cocopeat bricks, strapped and wrapped in clear film, inside a roofed building">
-      <img src="{{ url_for('static', filename='images/cocopeat/cocopeatincontainer.webp') }}" width="480" height="640" loading="lazy" alt="Two film-wrapped pallets of stacked brown cocopeat bricks inside an open shipping container">
+      <div class="fx-clip">
+        <img src="{{ url_for('static', filename='images/cocopeat/cocopeatwraped.webp') }}" width="472" height="474" loading="lazy" alt="Pallets of stacked brown cocopeat bricks, strapped and wrapped in clear film, inside a roofed building">
+      </div>
+      <div class="fx-clip">
+        <img src="{{ url_for('static', filename='images/cocopeat/cocopeatincontainer.webp') }}" width="480" height="640" loading="lazy" alt="Two film-wrapped pallets of stacked brown cocopeat bricks inside an open shipping container">
+      </div>
     </div>
     </div>
   </div>
