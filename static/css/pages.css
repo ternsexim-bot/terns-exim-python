@@ -83,6 +83,33 @@
   .marquee-track > :nth-child(n+21) { display: none; }
 }
 
+/* ---------- Merchant-exporter homepage: long H1, two equal categories, cocopeat block ---------- */
+.hero-title { font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.75rem); line-height: 1.05; }
+.wx-section { padding-top: var(--s-7); }
+@media (min-width: 1000px) { .wx-section { padding-top: calc(var(--s-7) + 56px); } } /* clears the overlapping stats panel */
+.wx-header { margin-left: auto; margin-right: auto; text-align: center; }
+.wx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); max-width: 1024px; margin: 0 auto; } /* 500px cards: the 500px photo is not upscaled */
+@media (min-width: 700px) { .wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wx-card { text-decoration: none; }
+.wx-media { position: relative; aspect-ratio: 6 / 5; overflow: hidden; overflow: clip; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.wx-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.2, .7, .2, 1); }
+.wx-card:hover .wx-media img { transform: scale(1.04); }
+.wx-info { display: flex; flex: 1; flex-direction: column; gap: var(--s-2); padding: var(--s-5); }
+.wx-info h3 { margin: 0; font-size: 1.5rem; }
+.wx-info p { margin: 0; color: var(--muted); }
+.wx-info .hp-catalog-cta { align-self: flex-start; margin-top: auto; }
+.wx-section + .marquee-strip { padding-top: var(--s-4); }
+.coco-home-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-items: center; }
+.coco-home-grid .section-header { margin: 0; }
+.coco-home-grid .link-arrow { margin-top: var(--s-4); }
+.coco-home-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.coco-home-photos > div { overflow: hidden; border-radius: var(--r-card); box-shadow: var(--sh-2); line-height: 0; }
+.coco-home-photos img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.coco-home-photos > div:last-child img { object-position: 50% 70%; }
+@media (min-width: 1000px) { .coco-home-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); } }
+@media (max-width: 700px) { .wx-section { padding-top: var(--s-6); } .wx-info { padding: var(--s-4); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track span { line-height: 1.6; } }
+
 /* ---------- Catalog: bento of product cards ---------- */
 .hp-catalog-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }
 @media (min-width: 640px) { .hp-catalog-grid { grid-template-columns: repeat(2, 1fr); } }
