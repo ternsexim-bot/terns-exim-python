@@ -1,20 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Cocopeat Exporter Coimbatore – Blocks & Bags | TERNS EXIM{% endblock %}
-{% block meta_description %}Cocopeat exporter from Coimbatore, Tamil Nadu. Coco peat blocks, bricks, grow bags and husk chips for hydroponics and nurseries. Container loads. Free quote.{% endblock %}
-{% block meta_keywords %}cocopeat exporter India, cocopeat exporter Coimbatore, coco peat blocks exporter, coir pith exporter India, cocopeat grow bags, coco husk chips supplier, low EC cocopeat, buffered cocopeat, merchant exporter Coimbatore, TERNS EXIM{% endblock %}
+{% block title %}Cocopeat Exporter Coimbatore – Blocks & Bricks | TERNS EXIM{% endblock %}
+{% block meta_description %}Cocopeat exporter from Coimbatore, Tamil Nadu. Coco peat blocks, bricks and husk chips for hydroponics and nurseries. Container loads. Free quote.{% endblock %}
+{% block meta_keywords %}cocopeat exporter India, cocopeat exporter Coimbatore, coco peat blocks exporter, coir pith exporter India, coco husk chips supplier, low EC cocopeat, buffered cocopeat, merchant exporter Coimbatore, TERNS EXIM{% endblock %}
 {% block canonical %}https://ternsexim.com/cocopeat{% endblock %}
 {% block og_url %}https://ternsexim.com/cocopeat{% endblock %}
-{% block og_title %}Cocopeat Exporter Coimbatore – Blocks & Bags | TERNS EXIM{% endblock %}
-{% block og_description %}Cocopeat exporter from Coimbatore, Tamil Nadu. Coco peat blocks, bricks, grow bags and husk chips for hydroponics and nurseries. Container loads. Free quote.{% endblock %}
+{% block og_title %}Cocopeat Exporter Coimbatore – Blocks & Bricks | TERNS EXIM{% endblock %}
+{% block og_description %}Cocopeat exporter from Coimbatore, Tamil Nadu. Coco peat blocks, bricks and husk chips for hydroponics and nurseries. Container loads. Free quote.{% endblock %}
 
 {% block extra_schema %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": "Cocopeat (Coco Peat) Blocks, Bricks, Grow Bags and Husk Chips",
-  "description": "Cocopeat supplied by TERNS EXIM, a Coimbatore-based merchant export house: 5 kg compressed blocks, 650 g bricks, grow bags, husk chips and discs, sourced from the Coimbatore / Pollachi coconut belt in Tamil Nadu, India. Low-EC, washed, unwashed, buffered and unbuffered grades available on request.",
+  "name": "Cocopeat (Coco Peat) Blocks, Bricks and Husk Chips",
+  "description": "TERNS EXIM is a Coimbatore, India-based merchant exporter of cocopeat (coco peat) in 5 kg compressed blocks, 650 g bricks, husk chips and discs. Material is sourced from the Coimbatore / Pollachi coconut belt in Tamil Nadu. Low-EC, washed, unwashed, buffered and unbuffered grades are available on request. Orders ship by sea in 20ft or 40ft containers from Chennai or Tuticorin. MOQ on request: share your target volume and we will confirm. Phytosanitary certificate, certificate of origin and lab test report are available on request.",
   "category": "Horticultural growing media",
   "brand": {"@type": "Brand", "name": "TERNS EXIM"},
   "offers": {"@type": "Offer", "url": "https://ternsexim.com/contact", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "TERNS EXIM", "url": "https://ternsexim.com"}}
@@ -24,8 +24,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Cocopeat Exporter Coimbatore – Blocks & Bags | TERNS EXIM",
-  "description": "Cocopeat exporter from Coimbatore, Tamil Nadu. Coco peat blocks, bricks, grow bags and husk chips for hydroponics and nurseries.",
+  "name": "Cocopeat Exporter Coimbatore – Blocks & Bricks | TERNS EXIM",
+  "description": "Coco peat blocks, bricks and husk chips for hydroponics, greenhouses and nurseries — sourced from the Coimbatore / Pollachi coconut belt and shipped in container loads.",
   "url": "https://ternsexim.com/cocopeat",
   "inLanguage": "en",
   "isPartOf": {"@type": "WebSite", "name": "TERNS EXIM", "url": "https://ternsexim.com"},
@@ -123,13 +123,15 @@
       <a href="{{ url_for('products') }}">Products</a><span>/</span>
       <span>Cocopeat Exporter Coimbatore</span>
     </div>
-    <h1>Cocopeat <span class="text-accent">Exporter from Coimbatore, India</span></h1>
-    <p>Coco peat blocks, bricks, grow bags and husk chips for hydroponics, greenhouses and nurseries — sourced from the Coimbatore / Pollachi coconut belt and shipped in container loads.</p>
-    <!-- Illustration: swap this for a real photo when available -->
-    <img src="{{ url_for('static', filename='images/cocopeat/hero.svg') }}" width="480" height="150" loading="lazy" class="cocopeat-hero-img" alt="Illustration of cocopeat products: block, brick, grow bag, husk chips and disc">
-    <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
-    <div class="cta-actions">
-      <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Get Cocopeat Quotation</a>
+    <div class="cocopeat-hero">
+      <div class="cocopeat-hero-text">
+        <h1>Cocopeat <span class="text-accent">Exporter from Coimbatore, India</span></h1>
+        <p>Coco peat blocks, bricks and husk chips for hydroponics, greenhouses and nurseries — sourced from the Coimbatore / Pollachi coconut belt and shipped in container loads.</p>
+        <div class="cta-actions">
+          <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Get Cocopeat Quotation</a>
+        </div>
+      </div>
+      <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" width="500" height="500" fetchpriority="high" class="cocopeat-hero-img" alt="Two square compressed cocopeat blocks stacked on a light beige surface">
     </div>
   </div>
 </section>
@@ -142,7 +144,7 @@
     </div>
 
     <div class="answer-block">
-      <p>TERNS EXIM is a Coimbatore, India-based merchant exporter of cocopeat (coco peat) in 5 kg compressed blocks, 650 g bricks, grow bags, husk chips and discs. Material is sourced from the Coimbatore / Pollachi coconut belt in Tamil Nadu. Low-EC, washed, unwashed, buffered and unbuffered grades are available on request. Orders ship by sea in 20ft or 40ft containers from Chennai or Tuticorin. MOQ on request: share your target volume and we will confirm. Phytosanitary certificate, certificate of origin and lab test report are available on request.</p>
+      <p>TERNS EXIM is a Coimbatore, India-based merchant exporter of cocopeat (coco peat) in 5 kg compressed blocks, 650 g bricks, husk chips and discs. Material is sourced from the Coimbatore / Pollachi coconut belt in Tamil Nadu. Low-EC, washed, unwashed, buffered and unbuffered grades are available on request. Orders ship by sea in 20ft or 40ft containers from Chennai or Tuticorin. MOQ on request: share your target volume and we will confirm. Phytosanitary certificate, certificate of origin and lab test report are available on request.</p>
     </div>
   </div>
 </section>
@@ -167,13 +169,10 @@
       <div class="pl-overview-text">
         <h2>What Cocopeat Is and Where It Is Used</h2>
         <p>Cocopeat is the fine, spongy pith left after coconut husk fibre is extracted. It holds water and air well, which is why growers use it as a peat-free growing medium. It ships compressed, so freight volume stays low, and it expands when water is added.</p>
-
-                <!-- PHOTO SLOT: cocopeat blocks or grow bags. Replace this div with a real photo (same aspect ratio). -->
-        <div class="photo-slot photo-slot--wide" aria-hidden="true"></div>
         <h3>Key Applications</h3>
         <ul class="pl-app-list">
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Hydroponic and soilless vegetable and berry production</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Greenhouse growing media and grow bags</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Greenhouse growing media</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Plant nurseries and seedling trays</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Garden retail packs and potting mixes</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Mushroom farm casing and substrate blends</li>
@@ -184,7 +183,7 @@
         <div class="pl-sidebar-inner">
           <h3>Quick Specifications</h3>
           <div class="spec-list">
-            <div class="spec-row"><span>Forms</span><span>Blocks, bricks, grow bags, husk chips, discs</span></div>
+            <div class="spec-row"><span>Forms</span><span>Blocks, bricks, husk chips, discs</span></div>
             <div class="spec-row"><span>Origin</span><span>Coimbatore / Pollachi belt, Tamil Nadu</span></div>
             <div class="spec-row"><span>Grades</span><span>Low-EC, washed, unwashed, buffered, unbuffered (on request)</span></div>
             <div class="spec-row"><span>Shipping</span><span>20ft / 40ft containers, sea freight</span></div>
@@ -207,12 +206,11 @@
     <div class="section-header">
       <p class="section-eyebrow">Product Types</p>
       <h2 class="section-title">Cocopeat Products We Export</h2>
-      <p class="section-subtitle">Five formats for growers, nurseries and retail brands. Sizes and weights can be discussed on request.</p>
+      <p class="section-subtitle">Four formats for growers, nurseries and retail brands. Sizes and weights can be discussed on request.</p>
     </div>
-    <div class="pl-types-grid">
+    <div class="pl-types-grid pl-types-grid--four">
       <div class="card card--info pl-type-card">
-        <!-- Illustration: swap this for a real photo when available -->
-        <img src="{{ url_for('static', filename='images/cocopeat/block.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of a compressed cocopeat block">
+        <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" width="500" height="500" loading="lazy" class="pl-type-img pl-type-img--photo" alt="Two square compressed cocopeat blocks stacked on a light beige surface">
         <h3>5 kg Compressed Blocks</h3>
         <p>Dehydrated, compressed blocks that expand with water. A common format for bulk shipping and growing-media production.</p>
       </div>
@@ -221,24 +219,21 @@
         <img src="{{ url_for('static', filename='images/cocopeat/brick.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of a cocopeat brick">
         <h3>650 g Bricks</h3>
         <p>Small compressed bricks for retail packs, home gardeners and seedling use. Easy to brand and stack.</p>
-      </div>
-      <div class="card card--info pl-type-card">
-        <!-- Illustration: swap this for a real photo when available -->
-        <img src="{{ url_for('static', filename='images/cocopeat/grow-bag.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of a cocopeat grow bag with seedlings">
-        <h3>Grow Bags</h3>
-        <p>Cocopeat filled into grow bags for greenhouse and hydroponic crops. Size and fill to buyer specification.</p>
+        <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
       </div>
       <div class="card card--info pl-type-card">
         <!-- Illustration: swap this for a real photo when available -->
         <img src="{{ url_for('static', filename='images/cocopeat/husk-chips.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of coconut husk chips">
         <h3>Husk Chips</h3>
         <p>Coconut husk chips for airy, free-draining mixes. Used alone or blended with cocopeat for better aeration.</p>
+        <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
       </div>
       <div class="card card--info pl-type-card">
         <!-- Illustration: swap this for a real photo when available -->
         <img src="{{ url_for('static', filename='images/cocopeat/disc.svg') }}" width="96" height="96" loading="lazy" class="pl-type-img" alt="Illustration of a compressed cocopeat disc">
         <h3>Discs</h3>
         <p>Compressed discs that expand into seedling or propagation plugs when watered.</p>
+        <p class="cocopeat-img-caption">Illustrative graphics. Product photos available on request.</p>
       </div>
     </div>
   </div>
@@ -263,7 +258,7 @@
           <tr><td>Expansion volume</td><td>About 15 to 18 litres per kg (a 5 kg block gives roughly 70 to 90 litres)</td></tr>
           <tr><td>Washing</td><td>Washed and unwashed grades on request</td></tr>
           <tr><td>Buffering</td><td>Buffered and unbuffered grades on request</td></tr>
-          <tr><td>Forms</td><td>5 kg blocks, 650 g bricks, grow bags, husk chips, discs</td></tr>
+          <tr><td>Forms</td><td>5 kg blocks, 650 g bricks, husk chips, discs</td></tr>
           <tr><td>MOQ</td><td>On request. Share your target volume and we will confirm.</td></tr>
           <tr><td>Lead time</td><td>Quote on enquiry</td></tr>
         </tbody>
@@ -283,11 +278,11 @@
     <div class="pl-materials-grid">
       <div class="card card--info pl-material-card">
         <h3>Hydroponics</h3>
-        <p>Low-EC and buffered grades and grow bags for soilless vegetable, herb and berry growers.</p>
+        <p>Low-EC and buffered grades for soilless vegetable, herb and berry growers.</p>
       </div>
       <div class="card card--info pl-material-card">
         <h3>Greenhouses</h3>
-        <p>Grow bags and blocks for protected cultivation, supplied in container quantities.</p>
+        <p>Blocks for protected cultivation, supplied in container quantities.</p>
       </div>
       <div class="card card--info pl-material-card">
         <h3>Nurseries</h3>
@@ -312,12 +307,18 @@
       <p class="section-eyebrow">Packing &amp; Shipping</p>
       <h2 class="section-title">Packing, Containers and Sea Freight</h2>
     </div>
+    <div class="cocopeat-packing">
     <ul class="pl-app-list">
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Palletised loading for blocks, bricks and bagged products</li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>20ft and 40ft container loads, with loading quantity confirmed per product</li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Sea freight from Chennai or Tuticorin port</li>
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Custom branding and private label packing</li>
     </ul>
+    <div class="cocopeat-gallery">
+      <img src="{{ url_for('static', filename='images/cocopeat/cocopeatwraped.webp') }}" width="472" height="474" loading="lazy" alt="Pallets of stacked brown cocopeat bricks, strapped and wrapped in clear film, inside a roofed building">
+      <img src="{{ url_for('static', filename='images/cocopeat/cocopeatincontainer.webp') }}" width="480" height="640" loading="lazy" alt="Two film-wrapped pallets of stacked brown cocopeat bricks inside an open shipping container">
+    </div>
+    </div>
   </div>
 </section>
 

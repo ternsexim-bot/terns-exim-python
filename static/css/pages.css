@@ -232,9 +232,25 @@
   .pl-sidebar-inner { padding: var(--s-4); }
 }
 
-/* Cocopeat hero illustration */
-.cocopeat-hero-img { width: 100%; max-width: 440px; height: auto; margin: var(--s-4) 0 var(--s-2); border-radius: var(--r-card); }
-.page-hero .cocopeat-img-caption { margin: 0; font-size: var(--fs-small); }
+/* Cocopeat page: hero photo, product media, packing photos */
+.cocopeat-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-items: center; }
+.cocopeat-hero-img { width: 100%; max-width: 440px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--r-panel); box-shadow: var(--sh-3); }
+@media (min-width: 900px) {
+  .cocopeat-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); }
+  .cocopeat-hero-img { justify-self: end; }
+}
+@media (min-width: 1000px) { .pl-types-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pl-types-grid--four .pl-type-card { display: flex; flex-direction: column; }
+.pl-types-grid--four .pl-type-img { max-width: none; aspect-ratio: 1 / 1; object-fit: contain; padding: var(--s-3); }
+.pl-types-grid--four .pl-type-img--photo { object-fit: cover; padding: 0; }
+.pl-type-card p.cocopeat-img-caption { margin: auto 0 0; padding-top: var(--s-3); font-size: var(--fs-small); }
+.cocopeat-packing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.cocopeat-packing .pl-app-list { margin: 0; }
+.cocopeat-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.cocopeat-gallery img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--r-card); box-shadow: var(--sh-2); }
+.cocopeat-gallery img:last-child { object-position: 50% 70%; }
+@media (min-width: 600px) { .cocopeat-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .cocopeat-packing { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); } }
 
 /* ==========================================================================
    PRODUCTS INDEX
