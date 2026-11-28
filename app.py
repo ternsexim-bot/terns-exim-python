@@ -127,6 +127,18 @@ def blog_order_checklist():
 def blog_read_mtc():
     return render_template('blog_read_mtc.html')
 
+@app.route('/blog/low-ec-vs-standard-cocopeat')
+def blog_cocopeat_low_ec():
+    return render_template('blog_cocopeat_low_ec.html')
+
+@app.route('/blog/washed-unwashed-buffered-cocopeat')
+def blog_cocopeat_washed_buffered():
+    return render_template('blog_cocopeat_washed_buffered.html')
+
+@app.route('/blog/cocopeat-blocks-packing-container-shipping')
+def blog_cocopeat_packing():
+    return render_template('blog_cocopeat_packing.html')
+
 @app.route('/products')
 def products():
     return render_template('products.html')
