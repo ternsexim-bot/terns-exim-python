@@ -4,6 +4,8 @@
 {% block meta_description %}TERNS EXIM is India's trusted fastener exporter and OEM supplier from Coimbatore, Tamil Nadu. We export ISO-grade hex bolts, nuts, screws, washers, threaded rods, anchor bolts and custom fasteners to USA, UAE, Europe and 30+ countries. Get a free quote in 24 hours.{% endblock %}
 {% block meta_keywords %}fastener exporter India, OEM fastener supplier, hex bolts exporter Coimbatore, industrial fasteners exporter India, nuts bolts screws washers export, anchor bolts supplier India, threaded rods exporter India, custom fasteners India, merchant exporter India, TERNS EXIM fastener exporter, stainless steel fasteners India, bulk fastener supplier, export quality fasteners, fastener exporter from India{% endblock %}
 {% block canonical %}https://ternsexim.com{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/arrival.css') }}?v=2" />{% endblock %}
+
 {% block extra_schema %}
 <script type="application/ld+json">
 {
@@ -344,7 +346,7 @@
   </div>
 </section>
 
-{% set ship_class = 'ship-band--soft' %}{% include '_ship.html' %}
+{% include '_arrival.html' %}
 
 <!-- ===== QUALITY STATS STRIP ===== -->
 <div class="quality-strip">
