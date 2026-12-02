@@ -282,3 +282,31 @@ function validateLeadForm(form) {
   if (!valid) form.querySelector('.input-error').focus(); // first invalid field in page order
   return valid;
 }
+
+// Decorative ship band. Scroll timelines drive it in CSS; this pauses it off screen and, where timelines are missing, sets --p.
+const shipBands = document.querySelectorAll('.ship-band');
+if (shipBands.length) {
+  const fallback = !reduceMotion && !scrollTimelines;
+  const place = () => {
+    const vh = window.innerHeight;
+    shipBands.forEach(band => {
+      const r = band.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      band.style.setProperty('--p', p.toFixed(4));
+      band.classList.toggle('is-stacked', p > 0.4);
+    });
+  };
+  let queued = false;
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } };
+  if (fallback) {
+    shipBands.forEach(band => band.classList.add('ship-fb'));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    place();
+  }
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-off', !entry.isIntersecting)));
+    shipBands.forEach(band => seen.observe(band));
+  }
+  document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('tab-hidden', document.hidden));
+}

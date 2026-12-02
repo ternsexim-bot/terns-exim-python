@@ -410,3 +410,51 @@ html:not(.js) .site-header { background: var(--surface); }
   .section-eyebrow, th, .footer h4, .footer-badge, .pl-std-tag, .product-tag, .category-badge, .hero-badge, .ep-label, .brand-kw, .marquee-track { font-size: 1rem; }
   .section-eyebrow, .hero-badge { letter-spacing: .03em; border-radius: 14px; }
 }
+
+/* ===== Decorative container ship band (aria-hidden; fixed height, so no layout shift) ===== */
+.ship-band { --p: .5; position: relative; height: 124px; overflow: hidden; overflow: clip; contain: layout paint; pointer-events: none; user-select: none; }
+.ship-band--soft { background: var(--surface-2); }
+.ship-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ship-wave { position: absolute; left: 0; width: 200%; max-width: none; display: block; }
+.sw1 { bottom: 20px; height: 30px; fill: rgba(47, 107, 255, .07); stroke: rgba(47, 107, 255, .3); stroke-width: 1.5; }
+.sw2 { bottom: 10px; height: 28px; fill: rgba(34, 211, 238, .1); stroke: rgba(34, 211, 238, .5); stroke-width: 1.5; }
+.sw3 { bottom: 0; height: 26px; fill: rgba(214, 229, 255, .92); stroke: rgba(47, 107, 255, .55); stroke-width: 1.5; }
+/* at rest (no JS, reduced motion, no support) the ship sits centred: --p is .5 */
+.ship-sail { position: absolute; left: 0; bottom: -7px; width: 340px; transform: translate3d(calc(clamp(0, (var(--p) - .12) / .76, 1) * (100cqw - 100%) - 100% * max(0, 1 - var(--p) / .12) + 100% * max(0, (var(--p) - .88) / .12)), 0, 0); }
+.ship-svg { display: block; width: 100%; height: auto; }
+.ship-wake { position: absolute; right: 100%; bottom: 16px; width: 70%; height: 8px; border-radius: 8px; background: linear-gradient(90deg, transparent, rgba(34, 211, 238, .4)); opacity: calc(min(1, var(--p) * 6, (1 - var(--p)) * 6) * .8); }
+.ship-bob { transform-origin: 50% 90%; }
+@supports (width: 1cqw) { .ship-band { container-type: inline-size; } }
+@supports not (width: 1cqw) { .ship-sail { left: 50%; transform: translateX(-50%); } }
+
+@media (max-width: 640px) {
+  .ship-band { height: 90px; }
+  .ship-sail { width: 204px; bottom: -4px; }
+  .sw1 { bottom: 13px; height: 20px; } .sw2 { bottom: 7px; height: 18px; } .sw3 { height: 16px; }
+  .ship-wake { bottom: 10px; height: 6px; }
+}
+
+@keyframes ship-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(.6deg); } }
+@keyframes ship-drift { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes ship-sail { 0% { transform: translate3d(-100%, 0, 0); } 12% { transform: translate3d(0, 0, 0); } 88% { transform: translate3d(calc(100cqw - 100%), 0, 0); } 100% { transform: translate3d(100cqw, 0, 0); } }
+@keyframes ship-wake { 0% { opacity: 0; } 15%, 85% { opacity: .8; } 100% { opacity: 0; } }
+@keyframes ship-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .ship-bob { animation: ship-bob 3.5s ease-in-out infinite; }
+  .js .ship-wave { animation: ship-drift 20s linear infinite; will-change: transform; }
+  .js .sw1 { animation-duration: 44s; } .js .sw2 { animation-duration: 30s; }
+  .js .ship-band.is-off :is(.ship-bob, .ship-wave), .tab-hidden .ship-band :is(.ship-bob, .ship-wave) { animation-play-state: paused; }
+  .r1 { --k: 0; } .r2 { --k: 1; } .r3 { --k: 2; } .r4 { --k: 3; }
+
+  @supports (animation-timeline: view()) and (width: 1cqw) {
+    .js .ship-band { view-timeline: --ship block; }
+    .js .ship-sail { will-change: transform; animation: ship-sail linear both; animation-timeline: --ship; animation-range: cover 0% cover 100%; }
+    .js .ship-wake { animation: ship-wake linear both; animation-timeline: --ship; animation-range: cover 0% cover 100%; }
+    /* rows rise in one at a time as the ship passes the middle of the section */
+    .js .ship-row { animation: ship-row-in linear both; animation-timeline: --ship; animation-range: cover calc(36% + var(--k) * 3%) cover calc(46% + var(--k) * 3%); }
+  }
+  /* browsers without scroll timelines: JS sets --p (0 to 1) on the band */
+  .ship-band.ship-fb .ship-row { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; transition-delay: calc(var(--k) * 80ms); }
+  .ship-band.ship-fb.is-stacked .ship-row { opacity: 1; transform: none; }
+}
