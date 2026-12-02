@@ -413,6 +413,7 @@ html:not(.js) .site-header { background: var(--surface); }
 
 /* ===== Decorative container ship band (aria-hidden; fixed height, so no layout shift) ===== */
 .ship-band { --p: .5; position: relative; height: 124px; overflow: hidden; overflow: clip; contain: layout paint; pointer-events: none; user-select: none; }
+.ship-band--soft { background: var(--surface-2); }
 .ship-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ship-wave { position: absolute; left: 0; width: 200%; max-width: none; display: block; }
 .sw1 { bottom: 20px; height: 30px; fill: rgba(47, 107, 255, .07); stroke: rgba(47, 107, 255, .3); stroke-width: 1.5; }
