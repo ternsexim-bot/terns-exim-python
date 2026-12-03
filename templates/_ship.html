@@ -1,0 +1,46 @@
+{# Decorative container ship, drawn from scratch. One sprite, reused with <use>. Hidden from assistive tech; carries no text. #}
+<div class="ship-band {{ ship_class|default('') }}" aria-hidden="true" role="presentation">
+  <svg class="ship-sprite" width="0" height="0" focusable="false">
+    <defs>
+      <linearGradient id="sg-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16315C"/><stop offset="1" stop-color="#0B1B34"/></linearGradient>
+      <linearGradient id="sg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5F3"/></linearGradient>
+    </defs>
+    <symbol id="ship-hull" viewBox="0 0 360 110">
+      <path d="M8 70H306L352 62 338 90Q332 98 318 98H30Q16 98 10 90Z" fill="url(#sg-h)"/>
+      <path d="M12 89H336L333 93Q328 98 318 98H30Q18 98 14 93Z" fill="#1F55E0"/>
+      <rect x="8" y="66" width="298" height="4" fill="#C9D3E3"/>
+      <rect x="26" y="26" width="46" height="6" fill="#C9D3E3"/>
+      <rect x="30" y="32" width="38" height="34" fill="url(#sg-b)"/>
+      <rect x="32" y="36" width="34" height="4" fill="#9CC4FF"/>
+      <rect x="32" y="46" width="34" height="3" fill="#9CC4FF" fill-opacity=".7"/>
+      <rect x="50" y="12" width="12" height="14" fill="#0B1B34"/>
+      <rect x="50" y="16" width="12" height="4" fill="#FFB347"/>
+      <path d="M40 26V10" stroke="#55637A" stroke-width="1.5"/>
+      <path d="M312 99Q340 99 349 78Q351 90 359 92Q346 103 312 101Z" fill="#fff" fill-opacity=".92"/>
+      <path d="M4 97Q10 92 18 96Q10 100 4 97Z" fill="#fff" fill-opacity=".8"/>
+    </symbol>
+        <symbol id="ship-row-1" viewBox="0 0 360 110"><rect x="84" y="56" width="21" height="10" fill="#B7A6FF"/><rect x="106" y="56" width="21" height="10" fill="#FFCB85"/><rect x="128" y="56" width="21" height="10" fill="#A9C2F5"/><rect x="150" y="56" width="21" height="10" fill="#B7A6FF"/><rect x="172" y="56" width="21" height="10" fill="#FFCB85"/><rect x="194" y="56" width="21" height="10" fill="#A9C2F5"/><rect x="216" y="56" width="21" height="10" fill="#B7A6FF"/><rect x="238" y="56" width="21" height="10" fill="#FFCB85"/><rect x="260" y="56" width="21" height="10" fill="#A9C2F5"/><rect x="282" y="56" width="21" height="10" fill="#B7A6FF"/></symbol>
+    <symbol id="ship-row-2" viewBox="0 0 360 110"><rect x="84" y="45" width="21" height="10" fill="#8EE3F0"/><rect x="106" y="45" width="21" height="10" fill="#DCE6F6"/><rect x="128" y="45" width="21" height="10" fill="#8FB0FF"/><rect x="150" y="45" width="21" height="10" fill="#8EE3F0"/><rect x="172" y="45" width="21" height="10" fill="#DCE6F6"/><rect x="194" y="45" width="21" height="10" fill="#8FB0FF"/><rect x="216" y="45" width="21" height="10" fill="#8EE3F0"/><rect x="238" y="45" width="21" height="10" fill="#DCE6F6"/><rect x="260" y="45" width="21" height="10" fill="#8FB0FF"/></symbol>
+    <symbol id="ship-row-3" viewBox="0 0 360 110"><rect x="84" y="34" width="21" height="10" fill="#FFCB85"/><rect x="106" y="34" width="21" height="10" fill="#A9C2F5"/><rect x="128" y="34" width="21" height="10" fill="#B7A6FF"/><rect x="150" y="34" width="21" height="10" fill="#FFCB85"/><rect x="172" y="34" width="21" height="10" fill="#A9C2F5"/><rect x="194" y="34" width="21" height="10" fill="#B7A6FF"/><rect x="216" y="34" width="21" height="10" fill="#FFCB85"/><rect x="238" y="34" width="21" height="10" fill="#A9C2F5"/></symbol>
+    <symbol id="ship-row-4" viewBox="0 0 360 110"><rect x="84" y="23" width="21" height="10" fill="#DCE6F6"/><rect x="106" y="23" width="21" height="10" fill="#8FB0FF"/><rect x="128" y="23" width="21" height="10" fill="#8EE3F0"/><rect x="150" y="23" width="21" height="10" fill="#DCE6F6"/><rect x="172" y="23" width="21" height="10" fill="#8FB0FF"/><rect x="194" y="23" width="21" height="10" fill="#8EE3F0"/></symbol>
+    <symbol id="ship-wave" viewBox="0 0 1200 24">
+      <path d="M0 12q12.5-9 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0V40H0Z" stroke="none"/>
+      <path d="M0 12q12.5-9 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0" fill="none" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </svg>
+  <svg class="ship-wave sw1" viewBox="0 0 1200 24" preserveAspectRatio="none" focusable="false"><use href="#ship-wave"/></svg>
+  <svg class="ship-wave sw2" viewBox="0 0 1200 24" preserveAspectRatio="none" focusable="false"><use href="#ship-wave"/></svg>
+  <div class="ship-sail">
+    <span class="ship-wake"></span>
+    <div class="ship-bob">
+      <svg class="ship-svg" viewBox="0 0 360 110" focusable="false">
+        <use href="#ship-hull"/>
+        <use class="ship-row r1" href="#ship-row-1"/>
+        <use class="ship-row r2" href="#ship-row-2"/>
+        <use class="ship-row r3" href="#ship-row-3"/>
+        <use class="ship-row r4" href="#ship-row-4"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="ship-wave sw3" viewBox="0 0 1200 24" preserveAspectRatio="none" focusable="false"><use href="#ship-wave"/></svg>
+</div>

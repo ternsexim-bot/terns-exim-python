@@ -88,14 +88,14 @@
 </section>
 
 <!-- DIRECT ANSWER BLOCK + SPEC TABLES -->
-<section class="section section-light" style="padding-top: 2rem; padding-bottom: 2.5rem;">
+<section class="section section-light section--tight">
   <div class="container">
 
     <div class="answer-block">
-      <p style="margin: 0; line-height: 1.8; color: var(--navy); font-size: 1rem;">TERNS EXIM is a Coimbatore, India-based exporter of high-tensile hex bolts in property classes 8.8, 10.9, and 12.9, manufactured to DIN 931, DIN 933, ISO 4014, ISO 4017, and ASTM standards. We supply sizes from M5 to M64 in plain (black), zinc-plated, and hot-dip galvanized finishes, with a minimum order quantity of 10,000 pieces or 700 kg depending on size. Every shipment includes Mill Test Certificates, with optional third-party inspection by SGS, BV, or TUV.</p>
+      <p>TERNS EXIM is a Coimbatore, India-based exporter of high-tensile hex bolts in property classes 8.8, 10.9, and 12.9, manufactured to DIN 931, DIN 933, ISO 4014, ISO 4017, and ASTM standards. We supply sizes from M5 to M64 in plain (black), zinc-plated, and hot-dip galvanized finishes, with a minimum order quantity of 10,000 pieces or 700 kg depending on size. Every shipment includes Mill Test Certificates, with optional third-party inspection by SGS, BV, or TUV.</p>
     </div>
 
-    <div style="overflow-x: auto; margin-bottom: 2.5rem;">
+    <div class="facts-table-wrap">
       <table class="pl-spec-table">
         <caption class="spec-table-caption">Hex Bolt Specifications</caption>
         <thead><tr><th>Specification</th><th>Details</th></tr></thead>
@@ -114,7 +114,7 @@
       </table>
     </div>
 
-    <div style="overflow-x: auto;">
+    <div class="facts-table-wrap">
       <table class="pl-spec-table">
         <caption class="spec-table-caption">Hex Bolt Property Class Comparison</caption>
         <thead><tr><th>Property Class</th><th>Tensile Strength (MPa)</th><th>Yield Strength (MPa)</th><th>Typical Application</th></tr></thead>
@@ -135,7 +135,7 @@
     <div class="pl-overview-grid">
 
       <div class="pl-overview-text">
-        <div class="pl-product-img-wrap">
+        <div class="pl-product-img-wrap fx-clip fx-parallax">
           <img src="{{ url_for('static', filename='images/products/hexbolt.jpg') }}"
                alt="Hex Bolts Exporter from India – Grade 4.6 to 12.9 – TERNS EXIM"
                class="pl-product-img"
@@ -183,15 +183,15 @@
             <div class="spec-row"><span>MOQ</span><span>10,000 pieces or 700 kg</span></div>
           </div>
           <div class="pl-sidebar-actions">
-            <button type="button" onclick="openEnquiryModal()" class="btn btn-primary btn-block">
+            <button type="button" onclick="openEnquiryModal()" class="btn btn--primary btn--block">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               Request a Quote
             </button>
-            <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%27m%20interested%20in%20your%20Hex%20Bolts%20for%20export.%20Please%20share%20a%20quote." target="_blank" rel="noopener" class="btn btn-outline btn-block">
+            <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%27m%20interested%20in%20your%20Hex%20Bolts%20for%20export.%20Please%20share%20a%20quote." target="_blank" rel="noopener" class="btn btn--secondary btn--block">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               WhatsApp Inquiry
             </a>
-            <a href="{{ url_for('static', filename='datasheets/hex_bolts.pdf') }}" download="TERNS-EXIM-Hex-Bolts-Datasheet.pdf" class="btn btn-download btn-block">
+            <a href="{{ url_for('static', filename='datasheets/hex_bolts.pdf') }}" download="TERNS-EXIM-Hex-Bolts-Datasheet.pdf" class="btn btn--secondary btn--block">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download Datasheet (PDF)
             </a>
@@ -211,32 +211,32 @@
       <p class="section-subtitle">Full range of hexagonal bolt variants for structural, high-tensile, corrosion-resistant, and OEM applications.</p>
     </div>
     <div class="pl-types-grid">
-      <div class="pl-type-card">
+      <div class="card card--info pl-type-card">
         <div class="pl-type-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><rect x="8" y="8" width="8" height="6" rx="1"/></svg></div>
         <h4>Hex Bolts — Partial Thread</h4>
         <p>DIN 931 / ISO 4014. Unthreaded shank for shear-loaded joints and precise alignments.</p>
       </div>
-      <div class="pl-type-card">
+      <div class="card card--info pl-type-card">
         <div class="pl-type-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><rect x="8" y="6" width="8" height="10" rx="1"/></svg></div>
         <h4>Hex Cap Screws — Full Thread</h4>
         <p>DIN 933 / ISO 4017. Fully threaded shank for deep engagement and through-bolt applications.</p>
       </div>
-      <div class="pl-type-card">
+      <div class="card card--info pl-type-card">
         <div class="pl-type-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8"/></svg></div>
         <h4>High Tensile Bolts</h4>
         <p>Grade 8.8, 10.9, 12.9. ASTM A325 / A490 for structural steel connections and heavy machinery.</p>
       </div>
-      <div class="pl-type-card">
+      <div class="card card--info pl-type-card">
         <div class="pl-type-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
         <h4>Stainless Steel Hex Bolts</h4>
         <p>SS 304 (A2) and SS 316 (A4). Corrosion-resistant for marine, food-grade, and chemical environments.</p>
       </div>
-      <div class="pl-type-card">
+      <div class="card card--info pl-type-card">
         <div class="pl-type-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
         <h4>Flange Bolts</h4>
         <p>Integrated washer flange eliminates a separate washer, distributes load over a wider area.</p>
       </div>
-      <div class="pl-type-card">
+      <div class="card card--info pl-type-card">
         <div class="pl-type-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="8" rx="2"/><line x1="12" y1="2" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="22"/></svg></div>
         <h4>Custom / OEM Hex Bolts</h4>
         <p>Special thread pitch, oversized heads, proprietary coatings — made to customer drawing and specification.</p>
@@ -253,7 +253,7 @@
       <h2 class="section-title">Hex Bolt Specifications at a Glance</h2>
       <p class="section-subtitle">All dimensions conform to international standards. Custom sizes and special configurations available on request.</p>
     </div>
-    <div style="overflow-x: auto;">
+    <div class="facts-table-wrap">
       <table class="pl-spec-table">
         <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
         <tbody>
@@ -285,22 +285,22 @@
       <p class="section-subtitle">We export hex bolts in all major material grades to match your application, corrosion environment, and performance requirements.</p>
     </div>
     <div class="pl-materials-grid">
-      <div class="pl-material-card">
+      <div class="card card--info pl-material-card">
         <div class="pl-material-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg></div>
         <h4>Carbon Steel (MS)</h4>
         <p>Grades 4.6, 8.8, 10.9, 12.9. Most cost-effective for general structural and mechanical applications. Zinc or HDG coated for outdoor use.</p>
       </div>
-      <div class="pl-material-card">
+      <div class="card card--info pl-material-card">
         <div class="pl-material-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
         <h4>Stainless Steel 304</h4>
         <p>Grade A2-70. Excellent general corrosion resistance. Ideal for food processing, construction, and light chemical environments.</p>
       </div>
-      <div class="pl-material-card">
+      <div class="card card--info pl-material-card">
         <div class="pl-material-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 4.5v5c0 5.25-3.75 9.75-9 11-5.25-1.25-9-5.75-9-11v-5z"/></svg></div>
         <h4>Stainless Steel 316</h4>
         <p>Grade A4-80. Superior chloride and acid resistance. Required for marine, offshore, pharmaceutical, and coastal environments.</p>
       </div>
-      <div class="pl-material-card">
+      <div class="card card--info pl-material-card">
         <div class="pl-material-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/></svg></div>
         <h4>Alloy Steel (Cr-Mo)</h4>
         <p>Grades 10.9, 12.9 chromium-molybdenum. For extreme high-tensile applications in heavy machinery and infrastructure.</p>
@@ -317,23 +317,23 @@
       <h2 class="section-title">Explore Related Fastener Products</h2>
     </div>
     <div class="pl-related-grid">
-      <a href="{{ url_for('anchor_bolts') }}" class="pl-related-card">
+      <a href="{{ url_for('anchor_bolts') }}" class="card card--info pl-related-card">
         <div class="pl-related-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="20"/><path d="M8 18l4 4 4-4"/></svg></div>
         <span>Anchor Bolts</span><small>J-Bolt, L-Bolt, U-Bolt</small>
       </a>
-      <a href="{{ url_for('foundation_bolts') }}" class="pl-related-card">
+      <a href="{{ url_for('foundation_bolts') }}" class="card card--info pl-related-card">
         <div class="pl-related-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="17" width="18" height="4" rx="1"/><line x1="12" y1="5" x2="12" y2="17"/><polygon points="8,5 16,5 14,9 10,9"/></svg></div>
         <span>Foundation Bolts</span><small>IS 5624 / ASTM F1554</small>
       </a>
-      <a href="{{ url_for('nuts') }}" class="pl-related-card">
+      <a href="{{ url_for('nuts') }}" class="card card--info pl-related-card">
         <div class="pl-related-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/><circle cx="12" cy="12" r="3.5"/></svg></div>
         <span>Nuts</span><small>Hex, Lock, Flange, Nyloc</small>
       </a>
-      <a href="{{ url_for('washers') }}" class="pl-related-card">
+      <a href="{{ url_for('washers') }}" class="card card--info pl-related-card">
         <div class="pl-related-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div>
         <span>Washers</span><small>Flat, Spring, Lock, Belleville</small>
       </a>
-      <a href="{{ url_for('threaded_rods') }}" class="pl-related-card">
+      <a href="{{ url_for('threaded_rods') }}" class="card card--info pl-related-card">
         <div class="pl-related-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="8" x2="21" y2="16"/><line x1="3" y1="16" x2="21" y2="8"/></svg></div>
         <span>Threaded Rods</span><small>DIN 975/976, M6–M100</small>
       </a>
@@ -348,7 +348,7 @@
       <p class="section-eyebrow">Buyer FAQ</p>
       <h2 class="section-title">Frequently Asked Questions — Hex Bolts</h2>
     </div>
-    <div style="max-width: 800px; margin: 0 auto;">
+    <div class="u-narrow">
       <div class="faq-item-card">
         <h3>What is the difference between DIN 931 and DIN 933 hex bolts?</h3>
         <p>DIN 931 hex bolts are partially threaded (shank under the head is unthreaded), while DIN 933 hex bolts are fully threaded from head to tip. Choose DIN 931 for shear loads and DIN 933 for full-grip clamping.</p>
@@ -403,8 +403,8 @@
       <h2>Ready to Source <span class="text-accent">Hex Bolts from India?</span></h2>
       <p>Send us your specifications — grade, size, quantity, material, and destination port. We respond with a competitive export quote within 24 working hours.</p>
       <div class="cta-actions">
-        <button type="button" onclick="openEnquiryModal()" class="btn btn-primary btn-lg">Get a Free Quote</button>
-        <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%27m%20interested%20in%20your%20Hex%20Bolts%20for%20export.%20Please%20share%20a%20quote." target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+        <button type="button" onclick="openEnquiryModal()" class="btn btn--primary btn--lg">Get a Free Quote</button>
+        <a href="https://wa.me/916369097465?text=Hi%20TERNS%20EXIM%2C%20I%27m%20interested%20in%20your%20Hex%20Bolts%20for%20export.%20Please%20share%20a%20quote." target="_blank" rel="noopener" class="btn btn--secondary btn--lg">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           WhatsApp Us
         </a>

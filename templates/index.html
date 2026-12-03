@@ -95,33 +95,30 @@
     <div class="hero-main">
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        Industrial Fastener Exporter · DIN / ISO / ASTM
+        Merchant Exporter | Coimbatore, India
       </div>
       <h1 class="hero-title">
-        India's Trusted<br />
-        <span class="text-accent">Fastener Exporter</span><br />
-        &amp; OEM Supplier
+        Merchant Exporter of <span class="text-accent">Fasteners and Cocopeat</span> from India
       </h1>
       <p class="hero-subtitle">
-        TERNS EXIM exports ISO-grade hex bolts, nuts, screws, washers, threaded rods,
-        anchor bolts and custom fasteners to industrial buyers across USA, UAE, Europe
-        and 30+ countries worldwide.
+        TERNS EXIM is a merchant exporter based in Coimbatore, Tamil Nadu.
+        We supply industrial fasteners and cocopeat to buyers overseas.
       </p>
       <p class="hero-seo-text">
         Based in Coimbatore, Tamil Nadu — India's precision manufacturing hub — TERNS EXIM
-        is a registered merchant exporter and OEM fastener supplier. We handle end-to-end
+        is a registered merchant exporter. We handle end-to-end
         export: sourcing, quality inspection, documentation, freight, and delivery.
         Global shipping from Chennai and Tuticorin ports.
       </p>
       <div class="hero-actions">
-        <button type="button" onclick="openEnquiryModal()" class="btn btn-primary btn-lg">
+        <button type="button" onclick="openEnquiryModal()" class="btn btn--primary btn--lg">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Get Fastener Quotation
         </button>
-        <button type="button" onclick="openEnquiryModal()" class="btn btn-outline-light btn-lg">
+        <a href="{{ url_for('contact') }}" class="btn btn--secondary btn--lg">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 014-10z"/></svg>
-          Merchant Export Inquiry
-        </button>
+          Get Cocopeat Quotation
+        </a>
       </div>
       <div class="hero-stats">
         <div class="stat-item">
@@ -131,12 +128,12 @@
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-number">30+</span>
-          <span class="stat-label">Export Countries</span>
+          <span class="stat-label">Fastener Export Countries</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
           <span class="stat-number">ISO</span>
-          <span class="stat-label">Grade Certified</span>
+          <span class="stat-label">Fastener Grade Certified</span>
         </div>
         <div class="stat-divider"></div>
         <div class="stat-item">
@@ -149,23 +146,56 @@
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-photo-stack">
         <div class="hero-photo hero-photo-1">
-          <img src="{{ url_for('static', filename='images/products/hexbolt.jpg') }}" alt="" loading="eager" decoding="async" />
+          <img src="{{ url_for('static', filename='images/products/hexbolt.jpg') }}" alt="Several zinc-coated hex head bolts on a white background" width="500" height="413" class="fx-kenburns" fetchpriority="high" decoding="async" />
         </div>
         <div class="hero-photo hero-photo-2">
-          <img src="{{ url_for('static', filename='images/products/nuts.jpg') }}" alt="" loading="eager" decoding="async" />
+          <img src="{{ url_for('static', filename='images/products/nuts.jpg') }}" alt="An assortment of metal nuts, including flange and insert nuts" width="800" height="497" loading="lazy" decoding="async" />
         </div>
         <div class="hero-photo hero-photo-3">
-          <img src="{{ url_for('static', filename='images/products/threaded_rods.jpg') }}" alt="" loading="lazy" decoding="async" />
+          <img src="{{ url_for('static', filename='images/products/threaded_rods.jpg') }}" alt="A stack of metal threaded rods" width="319" height="158" loading="lazy" decoding="async" />
         </div>
       </div>
       <div class="hero-visual-badge">
         <span class="hvb-number">ISO</span>
-        <span class="hvb-label">Grade Certified<br />Mill Test Certificates</span>
+        <span class="hvb-label">Fastener Grade Certified<br />Mill Test Certificates</span>
       </div>
     </div>
   </div>
   <div class="hero-scroll-indicator">
     <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE EXPORT: two categories, fasteners first ===== -->
+<section class="section wx-section">
+  <div class="container">
+    <div class="section-header wx-header">
+      <h2 class="section-title">What We Export</h2>
+    </div>
+    <div class="wx-grid">
+      <a href="{{ url_for('products') }}" class="card card--product wx-card">
+        <div class="wx-media fx-clip">
+          <img src="{{ url_for('static', filename='images/products/screws.jpg') }}" alt="A pile of metal screws with cross-recess heads"
+               width="1200" height="675" loading="lazy" decoding="async" />
+        </div>
+        <div class="wx-info">
+          <h3>Fasteners</h3>
+          <p>Hex bolts, nuts, screws, washers, threaded rods, anchor and foundation bolts.</p>
+          <span class="hp-catalog-cta">View Details &#8594;</span>
+        </div>
+      </a>
+      <a href="{{ url_for('cocopeat') }}" class="card card--product wx-card">
+        <div class="wx-media fx-clip">
+          <img src="{{ url_for('static', filename='images/cocopeat/cocopeat2blocks.webp') }}" alt="Two square compressed cocopeat blocks stacked on a light beige surface"
+               width="500" height="500" loading="lazy" decoding="async" />
+        </div>
+        <div class="wx-info">
+          <h3>Cocopeat</h3>
+          <p>Cocopeat blocks, bricks and husk chips for hydroponics and nurseries, supplied in container loads. MOQ on request.</p>
+          <span class="hp-catalog-cta">View Details &#8594;</span>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -181,7 +211,7 @@
     <span>Custom Fasteners OEM</span><span class="sep">&#9679;</span>
     <span>DIN · ISO · ASTM Grade</span><span class="sep">&#9679;</span>
     <span>Export Quality Fasteners</span><span class="sep">&#9679;</span>
-    <span>Industrial Fastener Supplier</span><span class="sep">&#9679;</span>
+    <span>Merchant Exporter of Fasteners and Cocopeat</span><span class="sep">&#9679;</span>
     <span>Hex Bolts Exporter India</span><span class="sep">&#9679;</span>
     <span>Stainless Steel Nuts</span><span class="sep">&#9679;</span>
     <span>Machine Screws</span><span class="sep">&#9679;</span>
@@ -191,7 +221,7 @@
     <span>Custom Fasteners OEM</span><span class="sep">&#9679;</span>
     <span>DIN · ISO · ASTM Grade</span><span class="sep">&#9679;</span>
     <span>Export Quality Fasteners</span><span class="sep">&#9679;</span>
-    <span>Industrial Fastener Supplier</span><span class="sep">&#9679;</span>
+    <span>Merchant Exporter of Fasteners and Cocopeat</span><span class="sep">&#9679;</span>
   </div>
 </div>
 
@@ -205,11 +235,11 @@
     </div>
     <div class="hp-catalog-grid">
 
-      <a href="{{ url_for('products') }}#hex-bolts" class="hp-catalog-card">
-        <div class="hp-catalog-img">
+      <a href="{{ url_for('products') }}#hex-bolts" class="card card--product hp-catalog-card">
+        <div class="hp-catalog-img fx-parallax">
           <img src="{{ url_for('static', filename='images/products/hexbolt.jpg') }}"
                alt="Hex Bolts Exporter India – Grade 4.6 to 12.9 – TERNS EXIM"
-               loading="lazy" decoding="async" />
+               width="500" height="413" loading="lazy" decoding="async" />
         </div>
         <div class="hp-catalog-info">
           <h3>Hex Bolts</h3>
@@ -218,11 +248,11 @@
         </div>
       </a>
 
-      <a href="{{ url_for('products') }}#nuts" class="hp-catalog-card">
+      <a href="{{ url_for('products') }}#nuts" class="card card--product hp-catalog-card">
         <div class="hp-catalog-img">
           <img src="{{ url_for('static', filename='images/products/nuts.jpg') }}"
                alt="Nuts Supplier India – Hex Nuts, Lock Nuts, Flange Nuts – TERNS EXIM"
-               loading="lazy" decoding="async" />
+               width="800" height="497" loading="lazy" decoding="async" />
         </div>
         <div class="hp-catalog-info">
           <h3>Nuts</h3>
@@ -231,11 +261,11 @@
         </div>
       </a>
 
-      <a href="{{ url_for('products') }}#screws" class="hp-catalog-card">
+      <a href="{{ url_for('products') }}#screws" class="card card--product hp-catalog-card">
         <div class="hp-catalog-img">
           <img src="{{ url_for('static', filename='images/products/screws.jpg') }}"
                alt="Screws Exporter India – Machine Screws, Self Drilling Screws – TERNS EXIM"
-               loading="lazy" decoding="async" />
+               width="1200" height="675" loading="lazy" decoding="async" />
         </div>
         <div class="hp-catalog-info">
           <h3>Screws</h3>
@@ -244,11 +274,11 @@
         </div>
       </a>
 
-      <a href="{{ url_for('products') }}#washers" class="hp-catalog-card">
+      <a href="{{ url_for('products') }}#washers" class="card card--product hp-catalog-card">
         <div class="hp-catalog-img">
           <img src="{{ url_for('static', filename='images/products/washers.jpg') }}"
                alt="Washers Supplier India – Flat Washers, Spring Washers – TERNS EXIM"
-               loading="lazy" decoding="async" />
+               width="1600" height="679" loading="lazy" decoding="async" />
         </div>
         <div class="hp-catalog-info">
           <h3>Washers</h3>
@@ -257,11 +287,11 @@
         </div>
       </a>
 
-      <a href="{{ url_for('products') }}#threaded-rods" class="hp-catalog-card">
+      <a href="{{ url_for('products') }}#threaded-rods" class="card card--product hp-catalog-card">
         <div class="hp-catalog-img">
           <img src="{{ url_for('static', filename='images/products/threaded_rods.jpg') }}"
                alt="Threaded Rods Exporter India – M6 to M100, up to 6m – TERNS EXIM"
-               loading="lazy" decoding="async" />
+               width="319" height="158" loading="lazy" decoding="async" />
         </div>
         <div class="hp-catalog-info">
           <h3>Threaded Rods &amp; Studs</h3>
@@ -270,11 +300,11 @@
         </div>
       </a>
 
-      <a href="{{ url_for('products') }}#anchor-bolts" class="hp-catalog-card">
+      <a href="{{ url_for('products') }}#anchor-bolts" class="card card--product hp-catalog-card">
         <div class="hp-catalog-img">
           <img src="{{ url_for('static', filename='images/products/anchor_bolts.jpg') }}"
                alt="Anchor Bolts Exporter India – J Bolt L Bolt Foundation Bolts – TERNS EXIM"
-               loading="lazy" decoding="async" />
+               width="1402" height="1122" loading="lazy" decoding="async" />
         </div>
         <div class="hp-catalog-info">
           <h3>Anchor &amp; Foundation Bolts</h3>
@@ -285,11 +315,36 @@
 
     </div>
     <div class="section-cta">
-      <a href="{{ url_for('products') }}" class="btn btn-primary btn-lg">View Full Catalog</a>
+      <a href="{{ url_for('products') }}" class="btn btn--primary btn--lg">View Full Catalog</a>
     </div>
-    <p class="section-subtitle">Also under our Merchant Export division: <a href="{{ url_for('cocopeat') }}">cocopeat exporter from Coimbatore</a> — blocks, bricks and grow bags.</p>
   </div>
 </section>
+
+<!-- ===== COCOPEAT ===== -->
+<section class="section section-light coco-home">
+  <div class="container">
+    <div class="coco-home-grid">
+      <div class="section-header">
+        <p class="section-eyebrow">Merchant Export Division</p>
+        <h2 class="section-title">Cocopeat from India</h2>
+        <p class="section-subtitle">Cocopeat blocks, bricks and husk chips, sourced from the Coimbatore / Pollachi coconut belt and shipped in container loads.</p>
+        <a href="{{ url_for('cocopeat') }}" class="link-arrow">Cocopeat exporter from Coimbatore &#8594;</a>
+      </div>
+      <div class="coco-home-photos">
+        <div class="fx-clip">
+          <img src="{{ url_for('static', filename='images/cocopeat/cocopeatwraped.webp') }}" alt="Pallets of stacked brown cocopeat bricks, strapped and wrapped in clear film, inside a roofed building"
+               width="472" height="474" loading="lazy" decoding="async" />
+        </div>
+        <div class="fx-clip">
+          <img src="{{ url_for('static', filename='images/cocopeat/cocopeatincontainer.webp') }}" alt="Two film-wrapped pallets of stacked brown cocopeat bricks inside an open shipping container"
+               width="480" height="640" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% set ship_class = 'ship-band--soft' %}{% include '_ship.html' %}
 
 <!-- ===== QUALITY STATS STRIP ===== -->
 <div class="quality-strip">
@@ -302,12 +357,12 @@
       <div class="quality-divider"></div>
       <div class="quality-item">
         <div class="quality-number">30+</div>
-        <div class="quality-label">Countries Served</div>
+        <div class="quality-label">Fastener Export Countries</div>
       </div>
       <div class="quality-divider"></div>
       <div class="quality-item">
         <div class="quality-number">DIN/ISO</div>
-        <div class="quality-label">ASTM Certified Standards</div>
+        <div class="quality-label">ASTM Certified Fastener Standards</div>
       </div>
       <div class="quality-divider"></div>
       <div class="quality-item">
@@ -323,13 +378,13 @@
   <div class="container">
     <div class="section-header">
       <p class="section-eyebrow">Why Choose TERNS EXIM</p>
-      <h2 class="section-title">Your Reliable Fastener Export Partner</h2>
-      <p class="section-subtitle">We combine India's precision manufacturing base with professional export logistics to deliver premium fasteners to your facility, anywhere in the world.</p>
+      <h2 class="section-title">Your Reliable Export Partner</h2>
+      <p class="section-subtitle">We pair professional export logistics with sourcing in India to deliver fasteners and cocopeat to your facility, anywhere in the world.</p>
     </div>
     <div class="features-grid">
 
       <!-- 1. Export-Quality Certified — Filled shield with checkmark (ISO/quality badge) -->
-      <div class="feature-card">
+      <div class="card card--info feature-card">
         <div class="feature-icon">
           <!-- Shield-check: solid certification badge -->
           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -341,7 +396,7 @@
       </div>
 
       <!-- 2. Worldwide Export Network — Filled globe with continents -->
-      <div class="feature-card">
+      <div class="card card--info feature-card">
         <div class="feature-icon">
           <!-- Globe-Americas: solid filled world globe -->
           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -353,7 +408,7 @@
       </div>
 
       <!-- 3. On-Time Global Shipping — Filled cargo truck / shipping icon -->
-      <div class="feature-card">
+      <div class="card card--info feature-card">
         <div class="feature-icon">
           <!-- Truck: solid filled delivery/shipping vehicle -->
           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -365,19 +420,19 @@
       </div>
 
       <!-- 4. Competitive Factory Pricing — Filled building/factory icon -->
-      <div class="feature-card">
+      <div class="card card--info feature-card">
         <div class="feature-icon">
           <!-- Building-office-2: solid filled factory/industrial building -->
           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd" d="M3 2.25a.75.75 0 000 1.5v16.5h-.75a.75.75 0 000 1.5H15v-18a.75.75 0 000-1.5H3zM6.75 19.5v-2.25a.75.75 0 01.75-.75h3a.75.75 0 01.75.75v2.25a.75.75 0 01-.75.75h-3a.75.75 0 01-.75-.75zM6 6.75A.75.75 0 016.75 6h.75a.75.75 0 010 1.5h-.75A.75.75 0 016 6.75zM6.75 9.75A.75.75 0 017.5 9h.75a.75.75 0 010 1.5H7.5a.75.75 0 01-.75-.75zM6 12.75a.75.75 0 01.75-.75h.75a.75.75 0 010 1.5h-.75a.75.75 0 01-.75-.75zM10.5 6a.75.75 0 000 1.5h.75a.75.75 0 000-1.5h-.75zm-.75 3.75A.75.75 0 0110.5 9h.75a.75.75 0 010 1.5h-.75a.75.75 0 01-.75-.75zM10.5 12a.75.75 0 000 1.5h.75a.75.75 0 000-1.5h-.75zM16.5 6.75v15h5.25a.75.75 0 000-1.5H21v-12a.75.75 0 000-1.5h-4.5zm1.5 4.5a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H18.75a.75.75 0 01-.75-.75v-.008zm.75 2.25a.75.75 0 000 1.5h.008a.75.75 0 000-1.5H18.75z" clip-rule="evenodd"/>
           </svg>
         </div>
-        <h3>Competitive Factory Pricing</h3>
-        <p>Direct from India — competitive factory pricing. Best FOB/CIF pricing for bulk, trial, and regular procurement orders.</p>
+        <h3>Competitive Export Pricing</h3>
+        <p>Direct from India — competitive export pricing. Best FOB/CIF pricing for bulk, trial, and regular procurement orders.</p>
       </div>
 
       <!-- 5. Dedicated Export Manager — Filled user/headset support icon -->
-      <div class="feature-card">
+      <div class="card card--info feature-card">
         <div class="feature-icon">
           <!-- User-circle: solid filled person support icon -->
           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -389,7 +444,7 @@
       </div>
 
       <!-- 6. Custom OEM Fasteners — Filled wrench-screwdriver tools icon -->
-      <div class="feature-card">
+      <div class="card card--info feature-card">
         <div class="feature-icon">
           <!-- Wrench-screwdriver: solid filled precision engineering tool -->
           <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -407,7 +462,7 @@
 </section>
 
 <!-- ===== GLOBAL EXPORT MARKETS ===== -->
-<section class="section section-light" style="padding-top:0">
+<section class="section section-light section--flush">
   <div class="container">
     <div class="section-header">
       <p class="section-eyebrow">Global Export Destinations</p>
@@ -417,7 +472,7 @@
     <div class="countries-grid">
 
       <!-- USA -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg" aria-label="USA flag">
             <rect width="19" height="10" fill="#B22234"/>
@@ -464,7 +519,7 @@
       </div>
 
       <!-- UAE -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="UAE flag">
             <rect width="3" height="2" fill="#009A44"/>
@@ -477,7 +532,7 @@
       </div>
 
       <!-- Germany -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 5 3" xmlns="http://www.w3.org/2000/svg" aria-label="Germany flag">
             <rect width="5" height="3" fill="#FFCE00"/>
@@ -489,7 +544,7 @@
       </div>
 
       <!-- United Kingdom -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" aria-label="UK flag">
             <rect width="60" height="30" fill="#012169"/>
@@ -507,7 +562,7 @@
       </div>
 
       <!-- Netherlands -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="Netherlands flag">
             <rect width="3" height="2" fill="#21468B"/>
@@ -519,7 +574,7 @@
       </div>
 
       <!-- Singapore -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 4 2" xmlns="http://www.w3.org/2000/svg" aria-label="Singapore flag">
             <rect width="4" height="2" fill="#fff"/>
@@ -539,7 +594,7 @@
       </div>
 
       <!-- Nigeria -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="Nigeria flag">
             <rect width="3" height="2" fill="#fff"/>
@@ -551,7 +606,7 @@
       </div>
 
       <!-- South Africa -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="South Africa flag">
             <rect width="3" height="2" fill="#007A4D"/>
@@ -566,7 +621,7 @@
       </div>
 
       <!-- Kenya -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="Kenya flag">
             <rect width="3" height="2" fill="#fff"/>
@@ -579,7 +634,7 @@
       </div>
 
       <!-- Egypt -->
-      <div class="country-card">
+      <div class="card card--info country-card">
         <div class="country-flag-wrap">
           <svg class="flag-svg" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="Egypt flag">
             <rect width="3" height="2" fill="#fff"/>
@@ -604,7 +659,7 @@
       <p class="section-subtitle">Our export-quality fasteners serve demanding industrial applications across the globe.</p>
     </div>
     <div class="industries-grid">
-      <div class="industry-card">
+      <div class="card card--info industry-card">
         <div class="industry-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
         </div>
@@ -613,7 +668,7 @@
           <p>Precision fasteners for vehicle assembly, chassis, suspension and powertrain applications.</p>
         </div>
       </div>
-      <div class="industry-card">
+      <div class="card card--info industry-card">
         <div class="industry-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 22V12M12 12C12 6 20 6 20 12M12 12C12 6 4 6 4 12"/><path d="M4 12v4a8 8 0 0016 0v-4"/></svg>
         </div>
@@ -622,7 +677,7 @@
           <p>High-tensile alloy and stainless steel fasteners for upstream, midstream and downstream operations.</p>
         </div>
       </div>
-      <div class="industry-card">
+      <div class="card card--info industry-card">
         <div class="industry-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="13 2 13 9 20 9"/><polyline points="11 2 11 9 4 9"/><path d="M12 9v13"/><path d="M4 9l-2 4h4l2 10"/><path d="M20 9l2 4h-4l-2 10"/></svg>
         </div>
@@ -631,7 +686,7 @@
           <p>Fasteners for wind turbines, solar mounting systems, power plants and electrical infrastructure.</p>
         </div>
       </div>
-      <div class="industry-card">
+      <div class="card card--info industry-card">
         <div class="industry-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
@@ -640,7 +695,7 @@
           <p>Structural fasteners for bridges, towers, industrial plants and mega engineering projects.</p>
         </div>
       </div>
-      <div class="industry-card">
+      <div class="card card--info industry-card">
         <div class="industry-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/><path d="M7 6v12M17 6v12"/></svg>
         </div>
@@ -649,7 +704,7 @@
           <p>Corrosion-resistant SS 316 and duplex steel fasteners for ships, rigs and offshore structures.</p>
         </div>
       </div>
-      <div class="industry-card">
+      <div class="card card--info industry-card">
         <div class="industry-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="10" x2="17" y2="10"/><line x1="7" y1="7" x2="12" y2="7"/></svg>
         </div>
@@ -667,12 +722,12 @@
   <div class="container">
     <div class="brand-statement-inner">
       <div>
-        <h2>About <span>TERNS EXIM</span> — India's Fastener Export Specialists</h2>
-        <p>TERNS EXIM is a registered Indian fastener exporter and <strong>OEM supplier</strong> based in Coimbatore, Tamil Nadu — the precision manufacturing capital of India. We source, quality-inspect, and export a complete range of <strong>industrial fasteners</strong>: hex bolts (Grade 4.6 to 12.9), hex nuts, machine screws, flat and spring washers, threaded rods, anchor bolts, and custom-manufactured fasteners to international buyers.</p>
-        <p>Our exports follow <strong>DIN, ISO, ASTM, BS, JIS and BIS standards</strong>. Every shipment includes Mill Test Certificates. Third-party inspection by SGS, Bureau Veritas or TÜV is available on request. We ship via <strong>Chennai and Tuticorin ports</strong> in both FCL and LCL containers, and air freight for urgent requirements.</p>
+        <h2>About <span>TERNS EXIM</span> — Merchant Exporter from India</h2>
+        <p>TERNS EXIM is a registered Indian merchant exporter and <strong>OEM supplier</strong> based in Coimbatore, Tamil Nadu — the precision manufacturing capital of India. We source, quality-inspect, and export a complete range of <strong>industrial fasteners</strong>: hex bolts (Grade 4.6 to 12.9), hex nuts, machine screws, flat and spring washers, threaded rods, anchor bolts, and custom-manufactured fasteners to international buyers. We also supply cocopeat blocks, bricks and husk chips under our Merchant Export division.</p>
+        <p>Our fastener exports follow <strong>DIN, ISO, ASTM, BS, JIS and BIS standards</strong>. Every fastener shipment includes Mill Test Certificates. Third-party inspection by SGS, Bureau Veritas or TÜV is available on request. We ship fasteners via <strong>Chennai and Tuticorin ports</strong> in both FCL and LCL containers, and air freight for urgent requirements.</p>
         <p>Whether you are sourcing <strong>bulk fasteners from India</strong> for a major project, looking for a reliable <strong>industrial fastener supplier India</strong> for regular procurement, or need <strong>custom OEM fasteners</strong> to your exact drawing — TERNS EXIM is your partner.</p>
-        <div class="brand-keywords">
-          <span class="brand-kw">Fastener Exporter India</span>
+          <div class="brand-keywords">
+          <span class="brand-kw">Merchant Exporter India</span>
           <span class="brand-kw">Hex Bolt Supplier</span>
           <span class="brand-kw">OEM Fastener</span>
           <span class="brand-kw">Nuts &amp; Bolts Export</span>
@@ -738,13 +793,13 @@
 <section class="cta-banner">
   <div class="container">
     <div class="cta-content">
-      <h2>Ready to Source Export-Quality Fasteners from India?</h2>
-      <p>Get a detailed quotation within 24 hours. TERNS EXIM — India's trusted fastener exporter and OEM supplier. No minimum order for first inquiry.</p>
+      <h2>Ready to Source Fasteners and Cocopeat from India?</h2>
+      <p>Get a detailed quotation within 24 hours. TERNS EXIM — a merchant exporter of fasteners and cocopeat from India. No minimum order for first fastener inquiry; cocopeat MOQ on request.</p>
       <div class="cta-actions">
-        <button type="button" onclick="openEnquiryModal()" class="btn btn-primary btn-lg">
+        <button type="button" onclick="openEnquiryModal()" class="btn btn--primary btn--lg">
           Get Fastener Quotation
         </button>
-        <button type="button" onclick="openEnquiryModal()" class="btn btn-outline-light btn-lg">
+        <button type="button" onclick="openEnquiryModal()" class="btn btn--secondary btn--lg">
           Merchant Export Inquiry
         </button>
       </div>
